@@ -1,6 +1,6 @@
 # System Design — MailPilot AI
 
-This document describes *flows*. Structural decisions live in [ARCHITECTURE.md](ARCHITECTURE.md); data in [DATABASE_DESIGN.md](DATABASE_DESIGN.md); endpoints in [API_DOCUMENTATION.md](API_DOCUMENTATION.md) (all planned, not implemented).
+This document describes *flows*. Structural decisions live in [ARCHITECTURE.md](ARCHITECTURE.md); data in [DATABASE_DESIGN.md](DATABASE_DESIGN.md); endpoints in [API_DOCUMENTATION.md](API_DOCUMENTATION.md). **Status:** the M1 foundation (health endpoint, envelopes, config/logging/error infrastructure) is implemented; every flow below (auth, OAuth, import, campaigns, sending, tracking) is **planned, not yet implemented** (M2–M10).
 
 ## 1. Authentication Flow
 

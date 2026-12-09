@@ -1,10 +1,10 @@
 # Roadmap — MailPilot AI
 
-Milestones M0–M12. **Detailed tasks/dependencies/acceptance criteria/testing live in [PLANNING.md](PLANNING.md)**; live state in [STATUS.md](STATUS.md). As of 2026-12-09, M0 is complete and M1 is in progress (backend foundation implemented; frontend scaffold pending).
+Milestones M0–M12. **Detailed tasks/dependencies/acceptance criteria/testing live in [PLANNING.md](PLANNING.md)**; live state in [STATUS.md](STATUS.md). As of 2026-12-09, M0 and M1 are complete (backend PR #2 + frontend PR #3 merged; M1 integration consolidated); M2–M12 are pending.
 
 ```mermaid
 flowchart LR
-    M0[M0 Docs ✅] --> M1[M1 Setup]
+    M0[M0 Docs ✅] --> M1[M1 Setup ✅]
     M1 --> M2[M2 Auth]
     M2 --> M3[M3 Gmail OAuth]
     M3 --> M4[M4 Recruiters/CSV]
@@ -23,7 +23,7 @@ flowchart LR
 | Milestone | Title | One-line outcome | Status (2026-12-09) |
 |---|---|---|---|
 | M0 | Documentation and project foundation | Complete docs foundation (this set) | ✅ Complete |
-| M1 | Repository and application setup | Runnable skeleton: frontend, backend, DB wiring, CI, health check | 🔄 In progress (backend foundation implemented; frontend scaffold pending) |
+| M1 | Repository and application setup | Runnable skeleton: frontend, backend, DB wiring, CI, health check | ✅ Complete (PR #2 backend + PR #3 frontend merged; Prisma tooling only — models in M2) |
 | M2 | Authentication | Register/login/JWT; Prisma schema for users (+ core tables as needed) | ⬜ Pending |
 | M3 | Gmail OAuth integration | Connect/disconnect Gmail; encrypted tokens; status/refresh | ⬜ Pending |
 | M4 | Recruiter management & CSV import | CRUD + validated/deduped CSV import with report | ⬜ Pending |

@@ -2,7 +2,7 @@
 
 > Recruiter outreach and email campaign automation — send personalized, scheduled emails from your own Gmail account, with full control over templates, resumes, recipients, and campaign status.
 
-**Status:** 🔄 M1 in progress — backend foundation implemented (health endpoint + infrastructure; frontend scaffold pending). See [docs/STATUS.md](docs/STATUS.md).
+**Status:** ✅ M0–M1 complete — runnable frontend + backend foundations with a verified live health integration (PR #2 backend, PR #3 frontend, both merged). Authentication, Gmail, campaigns, and database models arrive in M2+. See [docs/STATUS.md](docs/STATUS.md).
 
 ---
 
@@ -25,6 +25,17 @@ MailPilot AI prioritizes **reliability, security, maintainability, privacy, and 
 ## Who This Is For
 
 Job seekers and professionals who need to run structured, trackable recruiter outreach without manually sending the same email hundreds of times — while staying within Gmail's quotas and policies.
+
+## Current Implementation vs. Planned Product
+
+**Implemented today (M1 foundation):**
+
+- Backend (`backend/`): Node.js + Express + TypeScript API skeleton — `GET /api/v1/health`, zod-validated configuration (fail-fast in production), structured JSON logging with secret redaction, centralized success/error envelopes, CORS allowlist, request-validation middleware, `x-request-id` correlation, graceful shutdown, Prisma **tooling only** (no models/migrations yet).
+- Frontend (`frontend/`): React + Vite + TypeScript + Tailwind CSS SPA shell — layout/routing (Home + Not Found), a runtime-validated API client (whole-request timeout, caller cancellation, envelope/health validation), and a backend-connectivity widget wired to the health endpoint.
+- One GitHub CI workflow (`.github/workflows/ci.yml`) with independent backend/frontend jobs: lint, typecheck, tests, build, critical dependency audit.
+- Test suites: backend 25 tests, frontend 45 tests — all passing, plus a verified live two-server smoke (frontend shows "Backend: OK (ok)").
+
+**Planned, not yet implemented (M2–M12 — see [docs/PLANNING.md](docs/PLANNING.md)):** user authentication (M2, first Prisma models/migrations), Gmail OAuth connection (M3), recruiter CSV import (M4), resume management (M5), email templates (M6), campaigns (M7), scheduling/queue processing (M8), Gmail sending (M9), delivery/reply tracking (M10), security hardening (M11), production deployment (M12). **None of these work yet** — in particular, there is no login, no Gmail connection/sending, no campaign or scheduling functionality, and no database schema beyond Prisma tooling.
 
 ## Technology Stack (Confirmed Baseline)
 
@@ -70,30 +81,86 @@ Start here, in this order:
 
 ## Project State
 
-- ✅ **M0 — Documentation and project foundation:** complete (this documentation set).
-- 🔄 **M1 — Repository and application setup:** in progress — backend foundation (`backend/`, health endpoint) implemented; frontend scaffold pending.
-- ⬜ **M2–M12:** pending. No frontend, database schema/models, migrations, OAuth configuration, or deployment exists yet. Auth/Gmail/campaign features are **not** implemented.
+- ✅ **M0 — Documentation and project foundation:** complete.
+- ✅ **M1 — Repository and application setup:** complete — standalone `backend/` and `frontend/` packages (ADR-011), health endpoint, consolidated CI, verified live integration. Prisma is tooling-only (no models/migrations until M2); no deployment exists yet.
+- ⬜ **M2–M12:** pending. Auth/Gmail/campaign features are **not** implemented.
 
 Nothing in this repository should be assumed to be implemented unless [docs/STATUS.md](docs/STATUS.md) says so.
 
-## Getting Started (Backend)
+## Repository Structure
 
-Prerequisite: Node.js ≥ 20.
+```text
+backend/                  Express API (standalone npm package)
+  src/                    app factory, routes, middleware, lib (config/logger/prisma/errors)
+  tests/                  Vitest + Supertest suites
+  prisma/schema.prisma    tooling only in M1 — no models until M2
+frontend/                 React SPA (standalone npm package)
+  src/                    pages, components (layout, HealthStatus), lib (config, apiClient)
+.github/workflows/ci.yml  single CI workflow: independent backend + frontend jobs
+docs/                     design, planning, status, and decision records
+```
+
+## Prerequisites
+
+- **Node.js ≥ 20** (and npm, which ships with Node).
+- No database, Google account, or external service is needed for M1: the health endpoint does not connect to PostgreSQL (verified with no database running). A real development PostgreSQL database is an owner-held setup step for M2 schema work (see "Database status" below).
+
+## Local Development
+
+Backend (port 4000):
 
 ```bash
 cd backend
 cp .env.example .env   # placeholders only — never commit real .env
-npm install            # runs `prisma generate` (tooling only in M1)
+npm ci                 # runs `prisma generate` via postinstall (tooling only)
 npm run dev            # http://localhost:4000
 curl http://localhost:4000/api/v1/health
 # {"success":true,"data":{"status":"ok"}}
 ```
 
-Frontend setup instructions will be added when the M1 frontend scaffold lands. See [backend/README.md](backend/README.md) for scripts and layout.
+Frontend (port 5173):
+
+```bash
+cd frontend
+cp .env.example .env   # optional — the default base URL works for local dev
+npm ci
+npm run dev            # http://localhost:5173
+```
+
+With both running, the home page's "Backend connection" widget shows **Backend: OK (ok)**. With the backend stopped it shows the unavailable/error state (by design — never a fake success). See [backend/README.md](backend/README.md) and [frontend/README.md](frontend/README.md) for per-package details.
+
+### Environment configuration
+
+Backend (`.env`, placeholders in `backend/.env.example`): `NODE_ENV`, `PORT` (default 4000), `DATABASE_URL` (required in production; the M1 health endpoint runs without a live database), `JWT_SECRET` / `TOKEN_ENCRYPTION_KEY` / `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `CRON_SECRET` (reserved for M2/M3/M8; production-validated where noted in `backend/src/lib/config.ts`), `ALLOWED_ORIGINS` (CORS allowlist; defaults to `http://localhost:5173` outside production, required in production).
+
+Frontend (`.env`, placeholders in `frontend/.env.example`): only `VITE_API_BASE_URL` (default `http://localhost:4000/api/v1`). Only `VITE_`-prefixed variables reach the browser — **never put secrets in frontend env**.
+
+### Commands
+
+| Task | Backend (`cd backend`) | Frontend (`cd frontend`) |
+|---|---|---|
+| Dev server | `npm run dev` | `npm run dev` |
+| Lint | `npm run lint` | `npm run lint` |
+| Typecheck | `npm run typecheck` | `npm run typecheck` |
+| Tests | `npm test` | `npm test` |
+| Production build | `npm run build` | `npm run build` |
+| Dependency audit | `npm audit --audit-level=critical` (CI) | `npm audit --audit-level=critical` |
+
+### Database status (M1 boundary)
+
+Prisma is configured as **tooling only**: `backend/prisma/schema.prisma` declares the generator and PostgreSQL datasource with **no application models**, and there are no migrations. The application schema (users, oauth accounts, recruiters, …) and the first migrations land in **M2** ([docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) is the design intent) against a development PostgreSQL database created by the project owner. Do not run migrations or point `DATABASE_URL` at any database as part of M1.
+
+### API health endpoint
+
+`GET /api/v1/health` (no auth) returns `{"success":true,"data":{"status":"ok"}}` with an `x-request-id` header. Unknown routes and malformed JSON return the standard error envelope (`{"success":false,"error":{"code":"NOT_FOUND"|"INVALID_JSON","message":"…"}}`). Full contract: [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) (health implemented; all other endpoints planned for M2+).
 
 ## Collaboration
 
-Two-developer project. GitHub is the source of truth. Branches: `main` (stable), `develop` (integration), `feature/*`, `fix/*`, `docs/*`. No direct commits to `main`. See [docs/COLLABORATION.md](docs/COLLABORATION.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+Two-developer project. GitHub is the source of truth. Branches: `main` (stable), `develop` (integration), and topic branches (`feature/*`, `fix/*`, `docs/*`, `refactor/*`, `test/*`, `chore/*`) merged only via reviewed PRs targeting `develop` — never direct commits to `main`/`develop`, never force-push, never auto-merge. Reviews follow the symmetric policy (Debashish `debashis-behera-java` ↔ Soubhagya `soubhagya-behera`; the author never approves their own PR). See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/COLLABORATION.md](docs/COLLABORATION.md).
+
+## Security
+
+Security controls are designed from M2 onward (password hashing, JWT handling, encrypted OAuth token storage, log redaction, CORS/headers) — see [docs/SECURITY.md](docs/SECURITY.md). The M1 foundations already enforce: no secrets in the repo or frontend env, secret-redacting structured logs, safe client-facing error envelopes (no stack traces/internals), and runtime envelope validation in the frontend client. To report a vulnerability, contact the repository owners (`debashis-behera-java` / `soubhagya-behera`) privately (e.g. GitHub private vulnerability reporting or a private message) — please do not open a public issue with exploit details.
 
 ## Responsible Use
 

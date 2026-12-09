@@ -13,21 +13,21 @@ For every milestone: objectives, tasks, dependencies, deliverables, acceptance c
 - **Acceptance criteria:** Every requested file exists; links valid; M0 complete / M1–M12 pending everywhere; no application code created.
 - **Testing requirements:** Documentation verification only (existence + link + consistency checks) — no test suite exists yet. Recorded in STATUS.md.
 
-## M1 — Repository and Application Setup 🔄 In Progress (backend foundation done; frontend scaffold pending)
+## M1 — Repository and Application Setup ✅ Complete
 
-> **Status note (2026-12-09):** The authorized backend-foundation slice of M1 is implemented on `feat/m1-backend-foundation` (standalone `backend/` package, health endpoint, config/logger/error/validation infrastructure, Prisma tooling, tests, CI — see ADR-010). The React+Vite frontend scaffold and full-M1 acceptance ("dev servers run" plural) remain pending, so **M1 is not complete**.
+> **Status note (2026-12-09):** M1 is complete. Backend foundation merged via PR #2 (`3506caa` merge; standalone `backend/` package, health endpoint, config/logger/error/validation infrastructure, Prisma **tooling only**, tests, CI — ADR-010) and frontend foundation merged via PR #3 (`115a60c` merge; standalone `frontend/` package, routing/layout shell, runtime-validated API client, health widget, tests). The single `.github/workflows/ci.yml` runs independent backend/frontend jobs (lint, typecheck, tests, build, critical audit). OD-1 is resolved by ADR-011 (two standalone packages; no npm workspaces; no shared-types package). Actual application Prisma models and migrations belong to **M2**; no live database was required for M1 (the health endpoint is dependency-free and was verified with no database). The Express `createApp()` factory is the Vercel-Functions adaptation seam; concrete Vercel adapter wiring remains deployment work in M12.
 
 - **Objectives:** Runnable skeleton for frontend + backend + database wiring with CI.
 - **Tasks:**
   - Initialize GitHub repo collaboration (branches per COLLABORATION.md) — *external action, owner-authorized.*
   - Scaffold React+Vite+TS+Tailwind frontend; Node+Express+TS backend adapted for Vercel Functions; monorepo/folder layout per OD-1 (ADR).
-  - Prisma project setup against a dev PostgreSQL (no production schema yet beyond tooling); shared Prisma client; `.env.example` (placeholders).
-  - `GET /health`; config/env validation (fail-fast); structured logger with redaction; error-envelope middleware; CORS allowlist scaffolding.
-  - Test runner (Vitest/Jest decision) + CI (build, typecheck, lint, tests, `npm audit`).
+  - Prisma project setup as **tooling only** in M1 (generator + datasource, shared Prisma client module, `.env.example` placeholders; **no application models or migrations — those begin in M2** against the owner-created development PostgreSQL database).
+  - `GET /api/v1/health`; config/env validation (fail-fast); structured logger with redaction; error-envelope middleware; CORS allowlist scaffolding.
+  - Test runner (Vitest) + CI (build, typecheck, lint, tests, `npm audit`) for both apps in the single consolidated workflow.
 - **Dependencies:** M0. Owner authorization to scaffold/install.
-- **Deliverables:** Building frontend/backend skeletons; documented local-dev commands in README; CI pipeline; OD-1 ADR.
-- **Acceptance criteria:** Fresh clone → install → dev servers run; `/health` returns ok; typecheck/lint/test commands pass in CI; no secrets in repo.
-- **Testing requirements:** Smoke tests (health endpoint, runner sanity, a trivial unit test wired end-to-end).
+- **Deliverables:** Building frontend/backend skeletons (`frontend/` + `backend/` standalone packages per ADR-011); documented local-dev commands in README; CI pipeline; OD-1 ADR (ADR-011, with backend details in ADR-010).
+- **Acceptance criteria:** Fresh clone → install → dev servers run; `/health` returns ok; typecheck/lint/test commands pass in CI; no secrets in repo. **Verified 2026-12-09:** backend lint ✅ typecheck ✅ tests 25/25 ✅ build ✅; frontend lint ✅ typecheck ✅ tests 45/45 ✅ build ✅ audit ✅ 0 criticals; live smoke both servers together (frontend loads, health ok, widget "Backend: OK (ok)", unavailable state with backend stopped, clean shutdown); consolidated CI green on the merged head.
+- **Testing requirements:** Smoke tests (health endpoint, runner sanity, a trivial unit test wired end-to-end). **Met:** backend API smoke tests (Supertest) + frontend client/component/routing tests + live two-server smoke.
 
 ## M2 — Authentication ⬜ Pending
 
