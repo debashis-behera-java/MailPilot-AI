@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- M1 backend foundation (`backend/`): Node.js + Express + TypeScript (strict ESM)
+  skeleton with `createApp()` factory, `GET /api/v1/health`, zod-validated env
+  config, structured JSON logging with secret redaction, centralized error
+  envelope, CORS allowlist, request-validation middleware, graceful shutdown,
+  Prisma tooling-only setup (no models yet — M2), `.env.example` placeholders,
+  Vitest/Supertest tests, ESLint, and a GitHub CI workflow (ADR-010). Frontend
+  scaffold remains the pending M1 remainder; M1 is not yet complete.
+
 - Complete project documentation foundation (Milestone M0):
   - `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.gitignore`
   - `docs/PROJECT_OVERVIEW.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`,

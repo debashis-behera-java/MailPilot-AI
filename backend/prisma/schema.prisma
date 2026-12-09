@@ -1,0 +1,12 @@
+// MailPilot AI — Prisma schema (M1: tooling only, no models yet).
+// The initial production schema (users, oauth_accounts, recruiters, ...) lands
+// in M2 from docs/DATABASE_DESIGN.md. Do not add models ahead of that milestone.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}

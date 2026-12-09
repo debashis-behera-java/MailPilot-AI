@@ -77,11 +77,25 @@ Initial decisions (M0) record the confirmed baseline from the project brief.
 - **Decision:** Every user-owned row carries `user_id`; every query is owner-scoped from the JWT; cross-user access returns 404; isolation tests are release-blocking (TESTING_STRATEGY.md §3/§8).
 - **Consequences:** Slight query verbosity accepted everywhere; no "add isolation later" debt.
 
+## ADR-010 — Backend foundation layout and tooling (M1)
+
+- **Status:** Accepted (M1, backend slice)
+- **Context:** M1 begins with the backend foundation only (this task's authorized scope); the documented M1 also includes a frontend scaffold, which remains pending within M1. OD-1 (layout) is therefore only partially resolved.
+- **Decision:**
+  - Standalone npm package in `backend/` (not an npm-workspaces monorepo yet); `frontend/` layout deferred to the M1 remainder.
+  - ESM + TypeScript strict (`NodeNext`, `.js` import specifiers) per DEVELOPMENT_GUIDELINES ("ES modules"); CommonJS rejected for that reason.
+  - Express 4 app via a transport-agnostic `createApp()` factory (`backend/src/app.ts`) — local `listen()` now, Vercel Function adapter wiring at deployment (M12, ADR-006); no Vercel-specific code in M1.
+  - `zod` for env validation (fail-fast, production requires `DATABASE_URL` + ≥32-char `JWT_SECRET`) and the `validate` request middleware; hand-rolled JSON logger with recursive secret redaction (no logging dependency).
+  - Vitest + Supertest (tests), ESLint flat config (`typescript-eslint`), `tsx` for dev. Health endpoint is dependency-free (no DB) per API_DOCUMENTATION §2.
+  - Prisma **tooling only** in M1: `backend/prisma/schema.prisma` has generator+datasource and no models; `postinstall` runs `prisma generate` (needs `DATABASE_URL` set — `.env.example` placeholder locally, dummy CI env in CI). Models/migrations arrive in M2 (ADR-004).
+- **Consequences:** (+) Runnable, tested backend skeleton with CI (`.github/workflows/ci.yml`: lint, typecheck, test, build, critical-audit gate). (−) Two known residuals, recorded honestly: (a) npm 10.8.2's arborist crashes (`edgesOut`) resolving vitest 5 peer sets, so vitest is pinned to ^4.1.12 — revisit on newer npm; (b) `npm audit` reports 4 **high** (0 critical) via the Prisma CLI tooling chain (`@prisma/config` → `effect`/`deepmerge-ts`) at M1 — dev/build-time only, no criticals; a Prisma major bump is an M11/M12 hardening candidate. Revisit frontend layout + workspaces when the M1 frontend scaffold lands.
+- **Revisit trigger:** Frontend scaffolding (completes OD-1), or M2 when the real Prisma schema lands.
+
 ## Open / Proposed Decisions (resolve in named milestones, then append ADRs)
 
 | # | Question | Target milestone |
 |---|---|---|
-| OD-1 | Monorepo layout & frontend/backend folder structure; shared-types strategy | M1 |
+| OD-1 | Monorepo layout & frontend/backend folder structure; shared-types strategy — **backend decided (ADR-010: standalone `backend/` package); frontend layout + workspaces still open** | M1 (remainder) |
 | OD-2 | JWT delivery (httpOnly cookie vs bearer storage) + refresh strategy (SECURITY.md §1) | M2 |
 | OD-3 | PG enum strategy; `updated_at` mechanism; ownership-invariant enforcement style (DATABASE_DESIGN §15) | M2 |
 | OD-4 | Gmail OAuth scope list (send + tracking reads) | M3 |
