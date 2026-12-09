@@ -14,20 +14,29 @@ type LoadState =
   | { kind: "error"; message: string };
 
 export interface HealthStatusProps {
-  fetchHealth?: () => Promise<HealthStatusData>;
+  /**
+   * Injectable fetcher for tests. Receives an `AbortSignal` that the effect
+   * aborts on cleanup (unmount / StrictMode remount / fetcher change), so
+   * stale requests never update state and never keep running.
+   */
+  fetchHealth?: (signal: AbortSignal) => Promise<HealthStatusData>;
 }
 
-export function HealthStatus({ fetchHealth = getHealth }: HealthStatusProps) {
+const defaultFetchHealth = (signal: AbortSignal): Promise<HealthStatusData> =>
+  getHealth({ signal });
+
+export function HealthStatus({ fetchHealth = defaultFetchHealth }: HealthStatusProps) {
   const [state, setState] = useState<LoadState>({ kind: "loading" });
 
   useEffect(() => {
+    const controller = new AbortController();
     let cancelled = false;
-    fetchHealth()
+    fetchHealth(controller.signal)
       .then((data) => {
         if (!cancelled) setState({ kind: "ok", status: data.status });
       })
       .catch((err: unknown) => {
-        if (cancelled) return;
+        if (cancelled || controller.signal.aborted) return;
         const message =
           err instanceof ApiError
             ? `${err.code}: ${err.message}`
@@ -36,6 +45,7 @@ export function HealthStatus({ fetchHealth = getHealth }: HealthStatusProps) {
       });
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [fetchHealth]);
 

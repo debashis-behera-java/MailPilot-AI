@@ -8,7 +8,7 @@ React + Vite + TypeScript + Tailwind CSS app (M1 foundation). Architecture:
 > **Scope:** foundation only — app shell, routing, API client, health widget,
 > and tests. No auth (M2), Gmail (M3), recruiters/resumes/templates/campaigns
 > (M4–M7), scheduling, or analytics yet. The matching backend foundation is
-> PR #2 (still under review, not yet on `develop`); this frontend integrates
+> merged on `develop` (`../backend`); this frontend integrates
 > with it purely through the documented API contract + `VITE_API_BASE_URL`.
 
 ## Requirements
@@ -20,12 +20,12 @@ React + Vite + TypeScript + Tailwind CSS app (M1 foundation). Architecture:
 ```bash
 cd frontend
 cp .env.example .env   # VITE_API_BASE_URL=http://localhost:4000/api/v1 (default works too)
-npm install
+npm ci
 npm run dev            # http://localhost:5173
 ```
 
 The home page probes `GET /api/v1/health` on the backend — run the backend
-(`../backend`, PR #2) on port 4000 to see “Backend: OK”; otherwise the widget
+(`../backend`) on port 4000 to see “Backend: OK”; otherwise the widget
 shows its unavailable/error state (by design, never a fake success).
 
 ## Scripts
@@ -38,6 +38,7 @@ shows its unavailable/error state (by design, never a fake success).
 | `npm run typecheck` | `tsc --noEmit` (strict) |
 | `npm run lint` | ESLint |
 | `npm test` | Vitest + Testing Library (jsdom) |
+| `npm audit --audit-level=critical` | Dependency audit gate (also in CI) |
 
 ## Layout
 
@@ -51,15 +52,15 @@ src/
     HealthStatus      backend connectivity widget (loading/ok/error states)
   lib/
     config.ts         VITE_API_BASE_URL resolution (no secrets in frontend env)
-    apiClient.ts      fetch client: envelope unwrapping, ApiError, timeout; getHealth()
+    apiClient.ts      fetch client: runtime envelope validation, ApiError, whole-request timeout + caller cancellation; getHealth()
   test/setup.ts       jest-dom matchers
 ```
 
 ## Key decisions (frontend foundation)
 
 - **Standalone `frontend/` package** (no npm workspaces yet) — mirrors the
-  backend's standalone layout (ADR-010 in PR #2); workspace consolidation is a
-  post-merge documentation/tooling decision.
+  backend's standalone layout (ADR-010, merged backend in `../backend`);
+  workspace/shared-docs consolidation is a separate authorized decision.
 - **React Router** (`react-router-dom`) for the documented route-based shell,
   with only foundation routes in M1; feature routes are added by their milestones.
 - **Tailwind CSS v3** via PostCSS (`tailwind.config.js`) — explicit config,
