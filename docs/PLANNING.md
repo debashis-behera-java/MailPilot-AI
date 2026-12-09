@@ -13,7 +13,9 @@ For every milestone: objectives, tasks, dependencies, deliverables, acceptance c
 - **Acceptance criteria:** Every requested file exists; links valid; M0 complete / M1–M12 pending everywhere; no application code created.
 - **Testing requirements:** Documentation verification only (existence + link + consistency checks) — no test suite exists yet. Recorded in STATUS.md.
 
-## M1 — Repository and Application Setup ⬜ Pending
+## M1 — Repository and Application Setup 🔄 In Progress (backend foundation done; frontend scaffold pending)
+
+> **Status note (2026-12-09):** The authorized backend-foundation slice of M1 is implemented on `feat/m1-backend-foundation` (standalone `backend/` package, health endpoint, config/logger/error/validation infrastructure, Prisma tooling, tests, CI — see ADR-010). The React+Vite frontend scaffold and full-M1 acceptance ("dev servers run" plural) remain pending, so **M1 is not complete**.
 
 - **Objectives:** Runnable skeleton for frontend + backend + database wiring with CI.
 - **Tasks:**

@@ -2,7 +2,7 @@
 
 > Recruiter outreach and email campaign automation — send personalized, scheduled emails from your own Gmail account, with full control over templates, resumes, recipients, and campaign status.
 
-**Status:** 📋 Documentation phase (M0 complete) — no application code has been implemented yet. See [docs/STATUS.md](docs/STATUS.md).
+**Status:** 🔄 M1 in progress — backend foundation implemented (health endpoint + infrastructure; frontend scaffold pending). See [docs/STATUS.md](docs/STATUS.md).
 
 ---
 
@@ -53,7 +53,7 @@ Start here, in this order:
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | High-level, frontend, backend, database, Gmail, scheduling, deployment architecture |
 | [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) | Authentication, OAuth, import, campaign, sending, retry, pause/resume flows |
 | [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | Planned PostgreSQL schema (not yet implemented) |
-| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | Planned REST API (**planned, not implemented**) |
+| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | REST API (`GET /api/v1/health` implemented in M1; remaining endpoints planned) |
 | [docs/SECURITY.md](docs/SECURITY.md) | JWT, password hashing, OAuth token protection, validation, privacy |
 | [docs/EMAIL_DELIVERABILITY.md](docs/EMAIL_DELIVERABILITY.md) | Gmail quotas, SPF/DKIM/DMARC, bounces, suppression, responsible sending |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Vercel, PostgreSQL, Google OAuth, cron, production checklist |
@@ -71,13 +71,25 @@ Start here, in this order:
 ## Project State
 
 - ✅ **M0 — Documentation and project foundation:** complete (this documentation set).
-- ⬜ **M1–M12:** pending. No frontend, backend, database schema, migrations, OAuth configuration, or deployment exists yet.
+- 🔄 **M1 — Repository and application setup:** in progress — backend foundation (`backend/`, health endpoint) implemented; frontend scaffold pending.
+- ⬜ **M2–M12:** pending. No frontend, database schema/models, migrations, OAuth configuration, or deployment exists yet. Auth/Gmail/campaign features are **not** implemented.
 
 Nothing in this repository should be assumed to be implemented unless [docs/STATUS.md](docs/STATUS.md) says so.
 
-## Getting Started (Once M1 Is Authorized)
+## Getting Started (Backend)
 
-Application setup is **not** part of the current milestone. When M1 begins, setup instructions will be added here. Until then, do not install dependencies or scaffold applications — see [AGENTS.md](AGENTS.md).
+Prerequisite: Node.js ≥ 20.
+
+```bash
+cd backend
+cp .env.example .env   # placeholders only — never commit real .env
+npm install            # runs `prisma generate` (tooling only in M1)
+npm run dev            # http://localhost:4000
+curl http://localhost:4000/api/v1/health
+# {"success":true,"data":{"status":"ok"}}
+```
+
+Frontend setup instructions will be added when the M1 frontend scaffold lands. See [backend/README.md](backend/README.md) for scripts and layout.
 
 ## Collaboration
 
