@@ -37,15 +37,15 @@ Key properties:
 ## 2. Frontend Architecture
 
 - **Stack:** React + Vite + TypeScript + Tailwind CSS.
-- **Type:** Single-page application served as static assets (Vercel). All data via the JSON API; the frontend never holds Gmail tokens.
+- **Type:** Single-page application served as static assets (target hosting: Vercel; no deployment exists yet — deployment is M12). All data via the JSON API; the frontend never holds Gmail tokens.
 - **Structure:** M1 foundation implemented in `frontend/` — route-based shell (`layout → Home / Not Found`), a small API client module (`src/lib/apiClient.ts`, runtime-validated envelopes, whole-request timeout + caller cancellation), and shared layout components. Feature pages (auth, dashboard, recruiters, resumes, templates, campaigns, campaign detail/analytics, settings/Gmail connection) arrive per milestone (M2+); form-validation utilities come with the first forms.
 - **Auth handling:** JWT stored per SECURITY.md guidance; attaches `Authorization: Bearer …`; on 401, clears session and redirects to login. Route guards are UX only — authorization is enforced server-side.
 - **Responsibilities:** rendering, client validation, instant feedback, file-picker/upload UX, charts/counts from API responses. The frontend never decides sendability (suppression, quotas, token validity are server truths).
 
 ## 3. Backend Architecture
 
-- **Stack:** Node.js + Express.js + TypeScript, deployed as Vercel Functions (serverless request handlers) behind a single API entry point.
-- **Layering (planned):**
+- **Stack:** Node.js + Express.js + TypeScript. **Target deployment:** Vercel Functions (serverless request handlers) behind a single API entry point. **M1 status:** transport-agnostic `createApp()` factory with local `listen()` only and no Vercel-specific code — the concrete Function adapter is M12 deployment work (ADR-010); no deployment exists yet.
+- **Layering (target; M1 implements the `routes/` health route, the `middleware/` and `lib/` foundations — `services/`, `controllers/`, crypto, and mail layers arrive in their milestones):**
   - `routes/` — HTTP wiring only (method, path, auth/validation middleware).
   - `controllers/` (or route handlers) — request/response shaping.
   - `services/` — business logic: auth, gmail, recruiters/import, resumes, templates, campaigns, queue processing, tracking.

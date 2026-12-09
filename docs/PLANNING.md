@@ -17,10 +17,10 @@ For every milestone: objectives, tasks, dependencies, deliverables, acceptance c
 
 > **Status note (2026-12-09):** M1 is complete. Backend foundation merged via PR #2 (`3506caa` merge; standalone `backend/` package, health endpoint, config/logger/error/validation infrastructure, Prisma **tooling only**, tests, CI — ADR-010) and frontend foundation merged via PR #3 (`115a60c` merge; standalone `frontend/` package, routing/layout shell, runtime-validated API client, health widget, tests). The single `.github/workflows/ci.yml` runs independent backend/frontend jobs (lint, typecheck, tests, build, critical audit). OD-1 is resolved by ADR-011 (two standalone packages; no npm workspaces; no shared-types package). Actual application Prisma models and migrations belong to **M2**; no live database was required for M1 (the health endpoint is dependency-free and was verified with no database). The Express `createApp()` factory is the Vercel-Functions adaptation seam; concrete Vercel adapter wiring remains deployment work in M12.
 
-- **Objectives:** Runnable skeleton for frontend + backend + database wiring with CI.
+- **Objectives:** Runnable frontend and backend foundations with Prisma tooling/scaffolding, environment configuration, and consolidated CI — with **no live PostgreSQL requirement in M1**. Application database models, migrations, and real database integration begin in M2.
 - **Tasks:**
   - Initialize GitHub repo collaboration (branches per COLLABORATION.md) — *external action, owner-authorized.*
-  - Scaffold React+Vite+TS+Tailwind frontend; Node+Express+TS backend adapted for Vercel Functions; monorepo/folder layout per OD-1 (ADR).
+  - Scaffold React+Vite+TS+Tailwind frontend; Node+Express+TS backend structured around a transport-agnostic Express `createApp()` factory — an architecture seam for future Vercel adaptation (the concrete Vercel Function adapter implementation is M12 deployment work and is **not** implemented in M1); two-package layout per OD-1 (ADR-011).
   - Prisma project setup as **tooling only** in M1 (generator + datasource, shared Prisma client module, `.env.example` placeholders; **no application models or migrations — those begin in M2** against the owner-created development PostgreSQL database).
   - `GET /api/v1/health`; config/env validation (fail-fast); structured logger with redaction; error-envelope middleware; CORS allowlist scaffolding.
   - Test runner (Vitest) + CI (build, typecheck, lint, tests, `npm audit`) for both apps in the single consolidated workflow.

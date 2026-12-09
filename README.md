@@ -45,7 +45,7 @@ Job seekers and professionals who need to run structured, trackable recruiter ou
 | Backend | Node.js + Express.js + TypeScript |
 | Database | PostgreSQL via Prisma ORM |
 | Email | Gmail API + Google OAuth 2.0 |
-| Hosting | Vercel (frontend) + Vercel Functions (API) |
+| Hosting | Vercel (frontend) + Vercel Functions (API) — **target; no deployment exists yet (M12)** |
 | Database hosting | Managed PostgreSQL provider |
 | Scheduling | Database-backed queue + Vercel Cron / external scheduler (subject to plan limits) |
 

@@ -23,7 +23,7 @@ flowchart LR
 | Milestone | Title | One-line outcome | Status (2026-12-09) |
 |---|---|---|---|
 | M0 | Documentation and project foundation | Complete docs foundation (this set) | ✅ Complete |
-| M1 | Repository and application setup | Runnable skeleton: frontend, backend, DB wiring, CI, health check | ✅ Complete (PR #2 backend + PR #3 frontend merged; Prisma tooling only — models in M2) |
+| M1 | Repository and application setup | Runnable frontend + backend foundations, Prisma tooling (no live DB in M1), env config, consolidated CI, health check | ✅ Complete (PR #2 backend + PR #3 frontend merged; Prisma tooling only — models in M2) |
 | M2 | Authentication | Register/login/JWT; Prisma schema for users (+ core tables as needed) | ⬜ Pending |
 | M3 | Gmail OAuth integration | Connect/disconnect Gmail; encrypted tokens; status/refresh | ⬜ Pending |
 | M4 | Recruiter management & CSV import | CRUD + validated/deduped CSV import with report | ⬜ Pending |
