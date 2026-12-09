@@ -29,4 +29,15 @@ describe("GET /api/v1/health (M1 smoke)", () => {
     expect(res.body.success).toBe(false);
     expect(res.body.error.code).toBe("NOT_FOUND");
   });
+
+  it("correlates malformed-JSON requests (x-request-id set before body parsing)", async () => {
+    const res = await request(app)
+      .post("/api/v1/health")
+      .set("Content-Type", "application/json")
+      .send("{not-json");
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe("INVALID_JSON");
+    expect(res.headers["x-request-id"]).toBeTypeOf("string");
+    expect(res.headers["x-request-id"].length).toBeGreaterThan(0);
+  });
 });

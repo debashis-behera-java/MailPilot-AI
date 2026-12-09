@@ -18,6 +18,7 @@ export interface Logger {
 }
 
 const REDACTED = "[REDACTED]";
+const CIRCULAR = "[Circular]";
 const SECRET_KEY_FRAGMENTS = [
   "password",
   "passwd",
@@ -25,28 +26,50 @@ const SECRET_KEY_FRAGMENTS = [
   "token",
   "authorization",
   "apikey",
-  "api_key",
-  "database_url",
+  "databaseurl",
   "jwt",
   "cookie",
   "credential",
 ];
 
+/** Entry fields owned by the logger; metadata must never overwrite them. */
+const RESERVED_ENTRY_KEYS = new Set(["timestamp", "level", "message"]);
+/** Dangerous object keys that must not be copied from metadata. */
+const BLOCKED_META_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+/**
+ * Normalizes a key before matching (lowercase, punctuation removed) so that
+ * `databaseUrl`, `DATABASE_URL`, `x-api-key` and `apiKey` are all recognized.
+ */
 function isSecretKey(key: string): boolean {
-  const lower = key.toLowerCase();
-  return SECRET_KEY_FRAGMENTS.some((fragment) => lower.includes(fragment));
+  const normalized = key.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return SECRET_KEY_FRAGMENTS.some((fragment) => normalized.includes(fragment));
 }
 
-export function redact(value: unknown): unknown {
+export function redact(
+  value: unknown,
+  ancestors: WeakSet<object> = new WeakSet(),
+): unknown {
   if (Array.isArray(value)) {
-    return value.map((item) => redact(item));
+    if (ancestors.has(value)) {
+      return CIRCULAR;
+    }
+    ancestors.add(value);
+    const out = value.map((item) => redact(item, ancestors));
+    ancestors.delete(value);
+    return out;
   }
   if (value !== null && typeof value === "object") {
-    const out: Record<string, unknown> = {};
-    for (const [key, entry] of Object.entries(value)) {
-      out[key] = isSecretKey(key) ? REDACTED : redact(entry);
+    if (ancestors.has(value)) {
+      return CIRCULAR;
     }
-    return out;
+    ancestors.add(value);
+    const entries: Array<[string, unknown]> = [];
+    for (const [key, entry] of Object.entries(value)) {
+      entries.push([key, isSecretKey(key) ? REDACTED : redact(entry, ancestors)]);
+    }
+    ancestors.delete(value);
+    return Object.fromEntries(entries);
   }
   return value;
 }
@@ -69,7 +92,12 @@ export function createLogger(
     if (meta !== undefined) {
       const safe = redact(meta);
       if (safe !== null && typeof safe === "object" && !Array.isArray(safe)) {
-        Object.assign(entry, safe);
+        for (const [key, value] of Object.entries(safe)) {
+          if (RESERVED_ENTRY_KEYS.has(key) || BLOCKED_META_KEYS.has(key)) {
+            continue;
+          }
+          entry[key] = value;
+        }
       }
     }
     write(JSON.stringify(entry), level);

@@ -7,8 +7,10 @@ import { logger } from "../lib/logger.js";
  * - ApiError        → its status/code/message (safe, client-facing)
  * - malformed JSON  → 400 INVALID_JSON
  * - anything else   → 500 INTERNAL_ERROR with a generic message
- * Stack traces, SQL, and provider payloads never reach the client;
- * 5xx details are logged server-side with the correlation id only.
+ * Stack traces, SQL, and provider payloads never reach the client.
+ * 5xx details are logged server-side with the correlation id and a safe
+ * error name/category only — never the raw exception message, which can
+ * carry secrets or PII (docs/SECURITY.md §9).
  */
 
 function correlationId(res: Response): string | undefined {
@@ -36,6 +38,7 @@ export function errorHandler(
   }
 
   let apiError: ApiError;
+  let errorName: string | undefined;
   if (err instanceof ApiError) {
     apiError = err;
   } else if (
@@ -46,11 +49,7 @@ export function errorHandler(
     apiError = new ApiError(400, "INVALID_JSON", "Request body is not valid JSON");
   } else {
     apiError = internalError();
-    logger.error("Unhandled error", {
-      correlationId: correlationId(res),
-      errorName: err instanceof Error ? err.name : "UnknownError",
-      errorMessage: err instanceof Error ? err.message : undefined,
-    });
+    errorName = err instanceof Error ? err.name : "UnknownError";
   }
 
   if (apiError.statusCode >= 500) {
@@ -58,6 +57,7 @@ export function errorHandler(
       correlationId: correlationId(res),
       code: apiError.code,
       statusCode: apiError.statusCode,
+      ...(errorName !== undefined ? { errorName } : {}),
     });
   }
 

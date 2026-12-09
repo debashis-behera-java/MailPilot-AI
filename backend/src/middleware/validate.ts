@@ -8,8 +8,10 @@ import { validationError } from "../lib/apiError.js";
  * request; failures become a 422 VALIDATION_ERROR via next(err) with the
  * issue list (fields/messages only — never echoed secret values).
  *
- * Note: `req.query` is getter-backed in Express 4 types, hence the narrow
- * casts below at this boundary.
+ * Note: `req.query` is a getter on Express 4's request prototype with no
+ * setter, so a plain assignment throws in strict mode (Node ESM) or is
+ * silently ignored in sloppy mode. It is therefore shadowed with an own
+ * data property via Object.defineProperty.
  */
 export interface ValidationSchemas {
   body?: ZodTypeAny;
@@ -24,7 +26,12 @@ export function validate(schemas: ValidationSchemas) {
         req.params = schemas.params.parse(req.params) as Request["params"];
       }
       if (schemas.query !== undefined) {
-        (req as { query: unknown }).query = schemas.query.parse(req.query);
+        Object.defineProperty(req, "query", {
+          value: schemas.query.parse(req.query),
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
       }
       if (schemas.body !== undefined) {
         req.body = schemas.body.parse(req.body) as unknown;

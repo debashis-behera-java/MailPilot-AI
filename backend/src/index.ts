@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { createApp } from "./app.js";
-import { loadConfig } from "./lib/config.js";
+import { loadConfig, type AppConfig } from "./lib/config.js";
 import { logger } from "./lib/logger.js";
 import { prisma } from "./lib/prisma.js";
 import { gracefulShutdown } from "./lib/shutdown.js";
@@ -11,12 +11,12 @@ import { gracefulShutdown } from "./lib/shutdown.js";
  * (close server → disconnect Prisma → exit).
  */
 
-let config;
+let config: AppConfig;
 try {
   config = loadConfig();
 } catch (err) {
   logger.error("Configuration error; refusing to start", {
-    errorMessage: err instanceof Error ? err.message : String(err),
+    errorName: err instanceof Error ? err.name : "UnknownError",
   });
   process.exit(1);
 }
@@ -43,7 +43,7 @@ async function onSignal(signal: string): Promise<void> {
     process.exit(0);
   } catch (err) {
     logger.error("Graceful shutdown failed; forcing exit", {
-      errorMessage: err instanceof Error ? err.message : String(err),
+      errorName: err instanceof Error ? err.name : "UnknownError",
     });
     process.exit(1);
   }
@@ -53,6 +53,6 @@ process.on("SIGTERM", () => void onSignal("SIGTERM"));
 process.on("SIGINT", () => void onSignal("SIGINT"));
 process.on("unhandledRejection", (reason) => {
   logger.error("Unhandled promise rejection", {
-    errorMessage: reason instanceof Error ? reason.message : String(reason),
+    errorName: reason instanceof Error ? reason.name : typeof reason,
   });
 });

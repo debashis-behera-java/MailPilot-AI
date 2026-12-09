@@ -21,7 +21,7 @@ const envSchema = z
     GOOGLE_CLIENT_ID: z.string().optional(),
     GOOGLE_CLIENT_SECRET: z.string().optional(),
     CRON_SECRET: z.string().optional(),
-    ALLOWED_ORIGINS: z.string().default("http://localhost:5173"),
+    ALLOWED_ORIGINS: z.string().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === "production") {
@@ -37,6 +37,13 @@ const envSchema = z
           code: z.ZodIssueCode.custom,
           path: ["JWT_SECRET"],
           message: "JWT_SECRET (>= 32 characters) is required in production",
+        });
+      }
+      if (!env.ALLOWED_ORIGINS || env.ALLOWED_ORIGINS.trim().length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["ALLOWED_ORIGINS"],
+          message: "ALLOWED_ORIGINS is required in production",
         });
       }
     } else if (env.JWT_SECRET !== undefined && env.JWT_SECRET.length < 32) {
@@ -86,7 +93,8 @@ export function loadConfig(
     googleClientId: e.GOOGLE_CLIENT_ID,
     googleClientSecret: e.GOOGLE_CLIENT_SECRET,
     cronSecret: e.CRON_SECRET,
-    allowedOrigins: e.ALLOWED_ORIGINS.split(",")
+    allowedOrigins: (e.ALLOWED_ORIGINS ?? "http://localhost:5173")
+      .split(",")
       .map((origin) => origin.trim())
       .filter((origin) => origin.length > 0),
   };

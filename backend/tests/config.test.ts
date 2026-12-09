@@ -35,14 +35,26 @@ describe("loadConfig", () => {
     ).toThrow(/JWT_SECRET/);
   });
 
+  it("requires ALLOWED_ORIGINS in production", () => {
+    expect(() =>
+      loadConfig({
+        NODE_ENV: "production",
+        DATABASE_URL: "postgresql://u:p@localhost:5432/db",
+        JWT_SECRET: "x".repeat(32),
+      }),
+    ).toThrow(/ALLOWED_ORIGINS is required in production/);
+  });
+
   it("accepts a complete production configuration", () => {
     const config = loadConfig({
       NODE_ENV: "production",
       DATABASE_URL: "postgresql://u:p@localhost:5432/db",
       JWT_SECRET: "x".repeat(32),
+      ALLOWED_ORIGINS: "https://app.example.com",
     });
     expect(config.nodeEnv).toBe("production");
     expect(config.databaseUrl).toBe("postgresql://u:p@localhost:5432/db");
+    expect(config.allowedOrigins).toEqual(["https://app.example.com"]);
   });
 
   it("rejects an invalid PORT", () => {

@@ -17,8 +17,10 @@ export interface CreateAppOptions {
  * app is used by the local server in index.ts and, from M12, adapted as a
  * Vercel Function; docs/ARCHITECTURE.md §3, DECISIONS.md ADR-010).
  *
- * Middleware order: CORS (allowlist only) → JSON body parsing (1mb cap) →
- * correlation-id/request logging → routes → 404 → centralized errors.
+ * Middleware order: CORS (allowlist only) → correlation-id/request logging →
+ * JSON body parsing (1mb cap) → routes → 404 → centralized errors. Logging
+ * runs before the body parser so malformed-JSON failures are still
+ * correlated and carry an x-request-id header.
  */
 export function createApp(options: CreateAppOptions): Express {
   const app = express();
@@ -33,8 +35,8 @@ export function createApp(options: CreateAppOptions): Express {
       credentials: false,
     }),
   );
-  app.use(express.json({ limit: "1mb" }));
   app.use(requestLogger(log));
+  app.use(express.json({ limit: "1mb" }));
 
   app.use("/api/v1/health", createHealthRouter());
 

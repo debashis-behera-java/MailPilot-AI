@@ -16,6 +16,27 @@ describe("redact", () => {
     expect(out.list[0]?.refresh_token).toBe("[REDACTED]");
     expect(out.list[1]?.fine).toBe(true);
   });
+
+  it("redacts normalized key variants (camelCase / hyphenated)", () => {
+    const out = redact({
+      databaseUrl: "postgresql://user:pass@localhost/db",
+      "x-api-key": "key-123",
+      nested: { apiKey: "abc" },
+    }) as Record<string, unknown>;
+    expect(out["databaseUrl"]).toBe("[REDACTED]");
+    expect(out["x-api-key"]).toBe("[REDACTED]");
+    expect((out["nested"] as Record<string, unknown>)["apiKey"]).toBe(
+      "[REDACTED]",
+    );
+  });
+
+  it("handles circular references safely", () => {
+    const input: Record<string, unknown> = { name: "root" };
+    input["self"] = input;
+    const out = redact(input) as Record<string, unknown>;
+    expect(out["name"]).toBe("root");
+    expect(out["self"]).toBe("[Circular]");
+  });
 });
 
 describe("createLogger", () => {
@@ -35,5 +56,21 @@ describe("createLogger", () => {
     expect(parsed["correlationId"]).toBe("abc");
     expect(parsed["authorization"]).toBe("[REDACTED]");
     expect(lines[0]).not.toContain("secret-value");
+  });
+
+  it("does not let metadata overwrite reserved entry fields", () => {
+    const lines: string[] = [];
+    const log = createLogger((line) => lines.push(line));
+    log.info("real message", {
+      message: "spoofed",
+      level: "debug",
+      timestamp: "spoofed",
+      keep: 1,
+    });
+    const parsed = JSON.parse(lines[0] ?? "{}") as Record<string, unknown>;
+    expect(parsed["message"]).toBe("real message");
+    expect(parsed["level"]).toBe("info");
+    expect(parsed["timestamp"]).not.toBe("spoofed");
+    expect(parsed["keep"]).toBe(1);
   });
 });
