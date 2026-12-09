@@ -4,7 +4,7 @@
 
 - **Last updated:** 2026-12-09
 - **Current milestone:** M0 — Documentation and project foundation ✅ **complete**
-- **Current phase:** Documentation foundation finished; awaiting owner authorization to start M1 (application setup).
+- **Current phase:** Documentation foundation finished and published to GitHub (`main` + `develop`); awaiting owner authorization to start M1 (application setup).
 - **Overall progress:** 1 of 13 milestones complete (M0). Application code: **none exists**.
 
 ## Milestone Tracker
@@ -32,7 +32,8 @@
   - Docs (16): `PROJECT_OVERVIEW`, `REQUIREMENTS`, `ARCHITECTURE`, `SYSTEM_DESIGN`, `DATABASE_DESIGN`, `API_DOCUMENTATION`, `SECURITY`, `EMAIL_DELIVERABILITY`, `DEPLOYMENT`, `TESTING_STRATEGY`, `COLLABORATION`, `DEVELOPMENT_GUIDELINES`, `DECISIONS`, `ROADMAP`, `PLANNING`, `STATUS` (all under `docs/`)
   - GitHub templates: `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/bug_report.md`, `.github/ISSUE_TEMPLATE/feature_request.md`, `.github/ISSUE_TEMPLATE/task.md`
   - Confirmed stack + ADRs (DECISIONS.md ADR-001…009), planned DB schema design, planned API contract, flows, security/deliverability/deployment/testing/collaboration guidance, milestone plan with acceptance criteria.
-  - Verification: file existence, internal-link validity, milestone/status consistency, and decision-consistency checks run at creation (see task report). No application code, installs, schema/migrations, OAuth config, deployment, or git-history changes were made.
+  - Verification: file existence, internal-link validity, milestone/status consistency, and decision-consistency checks run at creation (see task report). No application code, installs, schema/migrations, OAuth config, or deployment were made.
+- **2026-12-09 — GitHub connection published:** Local repository initialized (`main`), remote `origin` set to `https://github.com/debashis-behera-java/MailPilot-AI.git`, initial commit `docs: initialize MailPilot AI project foundation (M0)` pushed to `origin/main`, and `develop` created from `main` and pushed to `origin/develop` (local tracking configured). Verified on GitHub: both branches present, all 25 documentation files published, `README.md`/`AGENTS.md` present, and this file shows M0 complete with M1–M12 pending. No application code was introduced.
 
 ## In-Progress Work
 
@@ -68,8 +69,8 @@
 
 ## Next Action
 
-1. Owners review/accept this documentation set.
-2. On explicit owner authorization: begin **M1** per PLANNING.md (repo/app scaffolding, CI, `/health`) — including opening the GitHub repo and branch structure per COLLABORATION.md.
+1. Owners review/accept this documentation set on GitHub.
+2. On explicit owner authorization: begin **M1** per PLANNING.md (application scaffolding, CI, `/health`) on `feature/*` branches per COLLABORATION.md — the GitHub repo and `main`/`develop` structure already exist.
 3. Until then: **do not** scaffold apps, install dependencies, create Prisma schema/migrations, configure OAuth, or deploy.
 
 ## How to Update This File
