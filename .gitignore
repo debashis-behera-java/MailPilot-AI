@@ -1,0 +1,64 @@
+# ── Secrets & environment ──────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Dependencies ───────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.*
+
+# ── Build output ───────────────────────────────────────────────────────
+dist/
+build/
+.next/
+.vercel/
+.turbo/
+out/
+coverage/
+
+# ── Logs ───────────────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Uploads & user data (never commit personal data) ───────────────────
+uploads/
+tmp/
+temp/
+*.csv
+!**/*.csv.example
+resumes/
+# Recruited-contact imports and CV files must never be committed:
+# (kept as patterns below — uncomment/adjust when upload storage lands)
+# *.pdf
+# *.doc
+# *.docx
+
+# ── OS / editor ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# ── TypeScript / tooling ───────────────────────────────────────────────
+*.tsbuildinfo
+.eslintcache
+.cache/
+
+# ── Local runtime data ─────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+.prisma/
+
+# ── Misc ───────────────────────────────────────────────────────────────
+*.local

@@ -1,0 +1,43 @@
+# Roadmap — MailPilot AI
+
+Milestones M0–M12. **Detailed tasks/dependencies/acceptance criteria/testing live in [PLANNING.md](PLANNING.md)**; live state in [STATUS.md](STATUS.md). Nothing beyond M0 is implemented or authorized as of 2026-12-09.
+
+```mermaid
+flowchart LR
+    M0[M0 Docs ✅] --> M1[M1 Setup]
+    M1 --> M2[M2 Auth]
+    M2 --> M3[M3 Gmail OAuth]
+    M3 --> M4[M4 Recruiters/CSV]
+    M4 --> M5[M5 Resumes]
+    M4 --> M6[M6 Templates]
+    M5 --> M7[M7 Campaigns]
+    M6 --> M7
+    M7 --> M8[M8 Queue/Scheduling]
+    M8 --> M9[M9 Gmail Sending]
+    M9 --> M10[M10 Tracking/Replies]
+    M10 --> M11[M11 Hardening/Testing]
+    M11 --> M12[M12 Production]
+    M3 -.-> M9
+```
+
+| Milestone | Title | One-line outcome | Status (2026-12-09) |
+|---|---|---|---|
+| M0 | Documentation and project foundation | Complete docs foundation (this set) | ✅ Complete |
+| M1 | Repository and application setup | Runnable skeleton: frontend, backend, DB wiring, CI, health check | ⬜ Pending |
+| M2 | Authentication | Register/login/JWT; Prisma schema for users (+ core tables as needed) | ⬜ Pending |
+| M3 | Gmail OAuth integration | Connect/disconnect Gmail; encrypted tokens; status/refresh | ⬜ Pending |
+| M4 | Recruiter management & CSV import | CRUD + validated/deduped CSV import with report | ⬜ Pending |
+| M5 | Resume management | Upload/validate/store/list/download/delete (owner-only) | ⬜ Pending |
+| M6 | Email template management | Template CRUD + placeholder vocabulary/rendering | ⬜ Pending |
+| M7 | Campaign management | Create/edit/lifecycle (draft/start/pause/resume/cancel) + suppression-aware materialization | ⬜ Pending |
+| M8 | Scheduling & queue processing | DB queue, leases/idempotency, processor endpoint, cron/external tick | ⬜ Pending |
+| M9 | Gmail sending integration | Personalized send with attachment, quota deferral, error mapping | ⬜ Pending |
+| M10 | Delivery tracking & reply detection | Logs, statuses (sent/failed/bounced/replied-where-detected), analytics, suppression automation | ⬜ Pending |
+| M11 | Security hardening & testing | Full security suite, audits, redaction/rate-limit verification, regression pass | ⬜ Pending |
+| M12 | Production deployment | Verified hosting/Postgres/OAuth/cron config; checklist; smoke tests | ⬜ Pending |
+
+## Milestone Principles
+
+- **Sequential by dependency** (diagram above); M5/M6 may proceed in parallel after M4, M7 depends on both.
+- **No milestone is "done"** until its PLANNING.md acceptance criteria + testing requirements are met and STATUS.md is updated.
+- **Future ideas** (AI drafting, non-Gmail providers, teams/admin, dedicated worker) are post-M12 candidates requiring requirements + ADRs — see PROJECT_OVERVIEW.md §6–7.
