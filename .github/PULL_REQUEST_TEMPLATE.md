@@ -109,5 +109,4 @@ Do NOT merge automatically — a human merges after review approval.
 - [ ] No incomplete task marked complete in `docs/STATUS.md` / `docs/PLANNING.md`
 - [ ] `docs/STATUS.md` updated; `PLANNING.md` / `DECISIONS.md` / `CHANGELOG.md` updated if applicable
 - [ ] Review requested from the symmetric reviewer — Debashish (`debashis-behera-java`) authored → **`soubhagya-behera`**; Soubhagya (`soubhagya-behera`) authored → **`debashis-behera-java`** (repository access verified; GitHub accepted the request)
-  <!-- PR #1 state (recorded 2026-12-09): review was requested from soubhagya-behera and the submission was verified on GitHub (collaborator check HTTP 204; PR reviewRequests showed soubhagya-behera). She then submitted a CHANGES_REQUESTED review, so the pending request cleared. Submitted ≠ approved: approval remains PENDING until the reviewer actually approves. -->
 - [ ] **Not merged automatically** — awaiting human review and approval
