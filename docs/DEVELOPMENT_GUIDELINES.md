@@ -32,7 +32,7 @@ Frontend: pages per route, shared `components/`, an `api/` client, and validatio
 | Types/interfaces | `PascalCase`, no `I` prefix | `Campaign`, `QueueJob` |
 | DB tables/columns | `snake_case` plural tables | `campaign_recipients`, `created_at` |
 | Env vars | `SCREAMING_SNAKE_CASE` | `TOKEN_ENCRYPTION_KEY` |
-| Branches/commits | per COLLABORATION.md / CONTRIBUTING.md | `feature/campaign-pause` |
+| Branches/commits | `feature/…`, `fix/…`, `docs/…`, `refactor/…`, `test/…`, `chore/…`; conventional commits (COLLABORATION.md §2/§4) | `feature/campaign-pause`, `fix(queue): …` |
 
 ## 4. Error Handling
 
@@ -70,6 +70,17 @@ Frontend: pages per route, shared `components/`, an `api/` client, and validatio
 
 Each PR updates, as applicable: `docs/STATUS.md` (always after completing work), `docs/PLANNING.md` (task changes), `docs/API_DOCUMENTATION.md` (endpoint changes), `docs/DATABASE_DESIGN.md` (schema intent), `docs/DECISIONS.md` (ADR for significant choices), `CHANGELOG.md` (user-visible changes). Internal links between docs must remain valid — check before opening the PR.
 
-## 10. Dependencies
+## 10. Git & Pull Request Conventions
+
+Mandatory for every change (full workflow: COLLABORATION.md §1–§5, CONTRIBUTING.md, AGENTS.md §4.5):
+
+- **Never push/commit directly to `main` or `develop`; never force-push; never bypass review; never auto-merge.**
+- Work on a topic branch from up-to-date `develop`: `feature/<name>`, `fix/<name>`, `docs/<name>`, `refactor/<name>`, `test/<name>`, `chore/<name>`. Every pushed branch gets a PR.
+- PR targets: **`develop`** for all normal work; **`main`** only for approved release PRs (`develop` → `main`, review + passing checks required).
+- Every PR completes the [.github/PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) sections, links its issue/milestone, and requests review from **`soubhagya-behera`**. Verify the reviewer has repository access before requesting; never substitute a reviewer without authorization; if GitHub refuses the request, stop and report to the owner.
+- Before pushing: review the complete diff and check for secrets/unintended files; commit conventionally (`feat(scope): …`, `fix/…`, `docs(…)`, `test(…)`, `refactor(…)`, `chore(…)`).
+- A task is not submitted until the PR exists, is verified accessible, and review was requested. If auth/permissions prevent PR creation, report the exact failure — never claim success.
+
+## 11. Dependencies
 
 Minimal, justified, audited (SECURITY.md §10). Adding one = DECISIONS.md entry (or ADR), `package.json` diff reviewed, and `npm audit` clean of criticals for release.

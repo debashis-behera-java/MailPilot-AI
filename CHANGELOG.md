@@ -25,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Vercel hosting; database-backed email queue with scheduled processing.
 - Milestone plan M0–M12 and live status tracker (`docs/STATUS.md`).
 
+- Mandatory GitHub Pull Request workflow enforced in documentation (`AGENTS.md`,
+  `CONTRIBUTING.md`, `docs/COLLABORATION.md`, `docs/DEVELOPMENT_GUIDELINES.md`,
+  `.github/PULL_REQUEST_TEMPLATE.md`): no direct pushes/commits to `main`/`develop`,
+  no force-push, every pushed branch requires a PR (targeting `develop`; release
+  PRs only to `main`), review requested from `soubhagya-behera`, never auto-merged.
+
 ### Notes
 
 - No application code, database schema/migrations, OAuth configuration, or deployment

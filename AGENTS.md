@@ -31,6 +31,9 @@ Then read the task-relevant documents (e.g. `DATABASE_DESIGN.md` for schema work
 13. **Avoid unnecessary dependencies.** Prefer the confirmed stack and standard libraries. Any new dependency needs a justification recorded in `DECISIONS.md` (and usually an ADR).
 14. **Never overwrite existing user work.** Inspect files before editing; preserve unrelated changes; if a file's contents are unexpected, stop and ask.
 15. **Report after every task:** changed files, tests executed and their results, and remaining issues. See §5.
+16. **Mandatory Pull Request workflow — every change, no exceptions.** Never push or commit directly to `main` or `develop`; never force-push; never bypass review. Every change is developed on its own branch (`feature/*`, `fix/*`, `docs/*`, `refactor/*`, `test/*`, `chore/*`) created from an up-to-date `develop`, pushed to GitHub, and submitted as a Pull Request targeting `develop`. Only approved release PRs (`develop` → `main`) target `main`. A task is **not** fully submitted until its PR exists and review has been requested (§4.5). Full workflow: [docs/COLLABORATION.md](docs/COLLABORATION.md).
+17. **Reviewer: `soubhagya-behera`.** Request review from `soubhagya-behera` on every PR. Before requesting, verify that username has repository access and that GitHub accepts the review request. Never substitute another reviewer without authorization; if the reviewer is unavailable or GitHub refuses the request, stop and report to the repository owner. **Never merge automatically** — wait for human review and approval.
+18. **If PR creation fails (auth, permissions, access), stop and report honestly.** Never claim a PR was created or review requested when it was not. State the exact failure and the remediation (e.g. `gh auth login`) in the end-of-task report.
 
 ## 3. Project Constraints Agents Must Respect
 
@@ -46,9 +49,21 @@ Then read the task-relevant documents (e.g. `DATABASE_DESIGN.md` for schema work
 
 Full detail: [docs/DEVELOPMENT_GUIDELINES.md](docs/DEVELOPMENT_GUIDELINES.md), [docs/COLLABORATION.md](docs/COLLABORATION.md).
 
-- Branches: `main` (stable), `develop` (integration), `feature/*`, `fix/*`, `docs/*`.
-- No direct commits to `main`. All changes via pull request with review and issue references.
-- Meaningful commit messages (see CONTRIBUTING.md).
+- Branches: `main` (stable/production), `develop` (integration), `feature/*`, `fix/*`, `docs/*`, `refactor/*`, `test/*`, `chore/*`.
+- **No direct pushes or commits to `main` or `develop` — ever.** Every pushed branch has a corresponding PR. Normal PRs target `develop`; only approved release PRs (`develop` → `main`) target `main`. Reviewer: **`soubhagya-behera`** (never substituted without authorization). Never force-push, never merge automatically.
+- Meaningful (conventional) commit messages (see CONTRIBUTING.md).
+
+### 4.5 Mandatory Pull Request Workflow (every task)
+
+1. Read AGENTS.md + relevant docs; check `git status`; sync with `origin/develop` (fetch/pull fast-forward).
+2. Create a new branch from `develop` (`feature/…`, `fix/…`, `docs/…`, `refactor/…`, `test/…`, or `chore/…`).
+3. Implement only the authorized task; run relevant tests/validation; update `docs/STATUS.md` (always), `docs/PLANNING.md` (when tasks change), `CHANGELOG.md` (when appropriate).
+4. Review the complete diff; check for secrets and unintended files.
+5. Commit with conventional messages; push the branch (never force-push).
+6. Immediately open a PR targeting `develop` using [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md); verify the PR URL is accessible.
+7. Request review from **`soubhagya-behera`** (verify repo access first; confirm GitHub accepts the request).
+8. Report the PR URL + all verification results. **Do not merge** — wait for human review/approval.
+9. If auth/permissions/PR creation fails: stop, report the exact problem, never claim success.
 - TypeScript everywhere; strict mode; no unjustified `any`.
 - API responses follow the envelope in `DEVELOPMENT_GUIDELINES.md`; errors are structured, never stack traces to clients.
 - Every code change updates tests and, where behavior/architecture changes, the relevant docs.
@@ -62,6 +77,7 @@ After every task, report to the user:
 3. **Verification performed** — builds, link checks, consistency checks done.
 4. **Remaining issues** — known issues, blockers, open questions.
 5. **Documentation updated** — which of `STATUS.md`, `PLANNING.md`, `DECISIONS.md`, `CHANGELOG.md` were touched (or explicitly "none, because …").
+6. **Pull Request** — branch name, commit hash(es), **PR URL + target branch (`develop`, or `main` for an approved release)**, reviewer-request status for `soubhagya-behera`, and merge status (expected: *not merged — awaiting human review*). If PR creation failed, state that plainly (rule 18) — never claim a PR that does not exist.
 
 ## 6. When in Doubt
 
