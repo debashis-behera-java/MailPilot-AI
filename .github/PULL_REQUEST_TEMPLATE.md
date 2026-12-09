@@ -5,7 +5,13 @@ link the issue/milestone, name the branch/target, list tests actually run with
 results. Never claim a check/test/result that did not happen.
 
 Normal PRs target `develop`. Only an approved release PR targets `main`.
-Reviewer for every PR: soubhagya-behera (verify repository access before requesting).
+Reviewer for every PR (symmetric policy — pick by author username, verify
+repository access before requesting): Debashish (debashis-behera-java) authored
+→ soubhagya-behera reviews; Soubhagya (soubhagya-behera) authored →
+debashis-behera-java reviews. The author never approves their own PR.
+Note: `main`/`develop` are policy-protected by documented workflow; GitHub-enforced
+branch protection is separate and currently UNVERIFIED (COLLABORATION.md §1) —
+do not claim GitHub blocks direct pushes.
 Do NOT merge automatically — a human merges after review approval.
 -->
 
@@ -94,7 +100,7 @@ Do NOT merge automatically — a human merges after review approval.
 
 <!-- For author before requesting review, and reviewer when approving. -->
 
-- [ ] Branch is `feature/*`, `fix/*`, `docs/*`, `refactor/*`, `test/*`, or `chore/*`, created from up-to-date `develop`; **no direct pushes/commits to `main` or `develop`; no force-push**
+- [ ] Branch is `feature/*`, `fix/*`, `docs/*`, `refactor/*`, `test/*`, or `chore/*`, created from up-to-date `develop`; **no direct pushes/commits to `main` or `develop` (documented policy; GitHub-enforced protection unverified — COLLABORATION.md §1); no force-push**
 - [ ] PR target is `develop` (normal) — or `main` only for an approved release PR (`develop` → `main`)
 - [ ] Scoped to the linked issue/task; complete diff reviewed; no unrelated changes
 - [ ] Tests added/updated for code changes; all tests executed with results recorded above; no tests skipped/deleted/hidden to force green
@@ -102,5 +108,6 @@ Do NOT merge automatically — a human merges after review approval.
 - [ ] No new dependency without justification (DECISIONS.md entry/ADR)
 - [ ] No incomplete task marked complete in `docs/STATUS.md` / `docs/PLANNING.md`
 - [ ] `docs/STATUS.md` updated; `PLANNING.md` / `DECISIONS.md` / `CHANGELOG.md` updated if applicable
-- [ ] Review requested from **`soubhagya-behera`** (repository access verified; GitHub accepted the request)
+- [ ] Review requested from the symmetric reviewer — Debashish (`debashis-behera-java`) authored → **`soubhagya-behera`**; Soubhagya (`soubhagya-behera`) authored → **`debashis-behera-java`** (repository access verified; GitHub accepted the request)
+  <!-- PR #1 state (recorded 2026-12-09): review was requested from soubhagya-behera and the submission was verified on GitHub (collaborator check HTTP 204; PR reviewRequests showed soubhagya-behera). She then submitted a CHANGES_REQUESTED review, so the pending request cleared. Submitted ≠ approved: approval remains PENDING until the reviewer actually approves. -->
 - [ ] **Not merged automatically** — awaiting human review and approval

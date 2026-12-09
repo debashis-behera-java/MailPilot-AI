@@ -74,10 +74,10 @@ Each PR updates, as applicable: `docs/STATUS.md` (always after completing work),
 
 Mandatory for every change (full workflow: COLLABORATION.md §1–§5, CONTRIBUTING.md, AGENTS.md §4.5):
 
-- **Never push/commit directly to `main` or `develop`; never force-push; never bypass review; never auto-merge.**
+- **Never push/commit directly to `main` or `develop`; never force-push; never bypass review; never auto-merge.** These branches are *policy*-protected by documented workflow; GitHub-enforced branch protection/rulesets are separate and currently **unverified** — never claim GitHub blocks direct pushes until verified (COLLABORATION.md §1).
 - Work on a topic branch from up-to-date `develop`: `feature/<name>`, `fix/<name>`, `docs/<name>`, `refactor/<name>`, `test/<name>`, `chore/<name>`. Every pushed branch gets a PR.
 - PR targets: **`develop`** for all normal work; **`main`** only for approved release PRs (`develop` → `main`, review + passing checks required).
-- Every PR completes the [.github/PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) sections, links its issue/milestone, and requests review from **`soubhagya-behera`**. Verify the reviewer has repository access before requesting; never substitute a reviewer without authorization; if GitHub refuses the request, stop and report to the owner.
+- Every PR completes the [.github/PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) sections, links its issue/milestone, and requests review under the **symmetric policy** (COLLABORATION.md §5): Debashish (`debashis-behera-java`) authors → Soubhagya (`soubhagya-behera`) reviews; Soubhagya authors → Debashish reviews; author never self-approves. Verify the selected reviewer has repository access before requesting; never substitute a reviewer without authorization; if GitHub refuses the request, stop and report to the owner. (AGENTS.md §4.5 is the nine-step agent workflow; COLLABORATION.md §3 is the detailed sixteen-step workflow.)
 - Before pushing: review the complete diff and check for secrets/unintended files; commit conventionally (`feat(scope): …`, `fix/…`, `docs(…)`, `test(…)`, `refactor(…)`, `chore(…)`).
 - A task is not submitted until the PR exists, is verified accessible, and review was requested. If auth/permissions prevent PR creation, report the exact failure — never claim success.
 

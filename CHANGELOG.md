@@ -30,6 +30,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `.github/PULL_REQUEST_TEMPLATE.md`): no direct pushes/commits to `main`/`develop`,
   no force-push, every pushed branch requires a PR (targeting `develop`; release
   PRs only to `main`), review requested from `soubhagya-behera`, never auto-merged.
+- Review feedback on PR #1 addressed: symmetric two-developer reviewer policy
+  (Debashish `debashis-behera-java` ↔ Soubhagya `soubhagya-behera`, author selected
+  by GitHub username, author never self-approves); documented project policy vs
+  GitHub-enforced branch protection distinguished (enforcement unverified, not
+  claimed); nine-step agent workflow (AGENTS.md) vs sixteen-step collaboration
+  workflow (docs/COLLABORATION.md) clarified; PR template records submitted ≠ approved.
 
 ### Notes
 
