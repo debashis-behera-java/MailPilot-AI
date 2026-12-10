@@ -168,4 +168,4 @@ MailPilot AI sends mail **from the user's own connected Gmail account, within Gm
 
 ## License
 
-To be decided by the project owners (open question — see [docs/STATUS.md](docs/STATUS.md)).
+MailPilot AI is licensed under the [Apache License, Version 2.0](LICENSE). Copyright © 2026 Debashis Behera and Soubhagya Behera. Each contributor retains copyright ownership of their own original contributions (see [ADR-012](docs/DECISIONS.md)).

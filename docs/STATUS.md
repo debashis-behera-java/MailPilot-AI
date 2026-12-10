@@ -2,9 +2,9 @@
 
 > **Read this first when resuming work** (after README.md and AGENTS.md). Update this file after every completed task (AGENTS.md rule 6). Never mark incomplete work complete.
 
-- **Last updated:** 2026-12-09
-- **Current milestone:** M2 — Authentication ⬜ **pending** (next; requires owner authorization + OD-2/OD-3 decisions). M1 is complete (see Completed Work).
-- **Current phase:** M1 integration consolidation on branch `docs/m1-integration-consolidation` (PR targeting `develop`); PR #1 (mandatory PR workflow), PR #2 (M1 backend foundation), and PR #3 (M1 frontend foundation) are all merged.
+- **Last updated:** 2026-12-10
+- **Current milestone:** M-OSS (Open Source Readiness) 🔄 **in progress** — unnumbered milestone between M1 and M2. M1 is complete (see Completed Work). **M2 (Authentication) is the next numbered milestone and remains pending until M-OSS is completed and the owner authorizes M2** (OD-2/OD-3 decisions first).
+- **Current phase:** M-OSS PR-A licensing review on branch `docs/m-oss-licensing` (PR #5 targeting `develop`); PR #1 (mandatory PR workflow), PR #2 (M1 backend foundation), PR #3 (M1 frontend foundation), and PR #4 (M1 integration consolidation, merged `bdf22ae`) are all merged. M-OSS is **not** complete (PR-B/PR-C pending); M2 has not started.
 - **Overall progress:** 2 of 13 milestones complete (M0, M1); M2–M12 pending. Application code: runnable frontend + backend foundations with a verified live health integration — no auth, Gmail, campaigns, database models, or deployment yet (M2+).
 
 ## Milestone Tracker
@@ -12,7 +12,7 @@
 | Milestone | Title | Status |
 |---|---|---|
 | M0 | Documentation and project foundation | ✅ Complete |
-| M1 | Repository and application setup | ✅ Complete (backend PR #2 + frontend PR #3 merged; consolidation in this PR) |
+| M1 | Repository and application setup | ✅ Complete (backend PR #2 + frontend PR #3 merged; integration consolidation PR #4 merged `bdf22ae`) |
 | M2 | Authentication | ⬜ Pending |
 | M3 | Gmail OAuth integration | ⬜ Pending |
 | M4 | Recruiter management and CSV import | ⬜ Pending |
@@ -40,16 +40,17 @@
 - **2026-12-09 — M1 backend foundation implemented (PR pending review):** Standalone `backend/` package (Node 20 + Express 4 + TypeScript strict ESM): `createApp()` factory, `GET /api/v1/health`, zod env config (fail-fast in production), structured JSON logger with secret redaction, centralized error envelope, CORS allowlist, `validate` middleware, graceful shutdown, Prisma tooling-only schema (no models — M2), `.env.example` placeholders, Vitest+Supertest suite (16 tests), ESLint, GitHub CI workflow. Local validation: lint ✅, typecheck ✅, tests 16/16 ✅, build ✅, built-server health smoke ✅, `npm audit --audit-level=critical` ✅ (4 high remain in the Prisma CLI tooling chain — see ADR-010). Frontend scaffold is the remaining M1 item, so M1 is **not** marked complete.
 - **2026-12-09 — M1 backend foundation merged (PR #2):** Merged to `develop` as merge commit `3506caa` (head `d22d1c2`, including the review-correction commit above). Backend suite at merge: 25/25 tests ✅.
 - **2026-12-09 — M1 frontend foundation merged (PR #3):** Merged to `develop` as merge commit `115a60c` (head `2ae7bb8`). Standalone `frontend/` package (React 19 + Vite 6 + TypeScript strict + Tailwind CSS v3 + React Router v7): app shell/layout/routing (Home + catch-all Not Found), runtime-validated API client (whole-request timeout incl. body parsing, caller `AbortSignal` with `REQUEST_ABORTED` vs `REQUEST_TIMEOUT`, envelope + health-shape validation), `HealthStatus` widget with abort-on-cleanup, Vitest + Testing Library suite. Independent-review corrections in `2ae7bb8` (timeout lifecycle, envelope validation, cancellation, CI audit gate, single consolidated `ci.yml` with independent backend/frontend jobs, stale-reference cleanup). Frontend verification at merge: lint ✅, typecheck ✅, tests 45/45 ✅, build ✅, `npm audit --audit-level=critical` ✅ 0 vulnerabilities; consolidated GitHub CI on the merged head: both jobs ✅.
-- **2026-12-09 — M1 complete (integration consolidation, this PR):** Verified the merged application end to end and consolidated shared documentation (this `docs/m1-integration-consolidation` PR): root README rewritten for the actual two-package layout, OD-1 resolved by ADR-011 (two standalone packages, no npm workspaces, no shared-types package, single CI workflow), PLANNING/ROADMAP/STATUS synchronized, API/architecture/database docs corrected to implemented-vs-planned reality. Acceptance re-verified locally on the merged code: backend lint ✅ typecheck ✅ tests 25/25 ✅ build ✅; frontend lint ✅ typecheck ✅ tests 45/45 ✅ build ✅ audit ✅ 0 critical; live smoke — backend health `{"success":true,"data":{"status":"ok"}}` (also verified with **no** `DATABASE_URL` and no live database: Prisma connects lazily, health is dependency-free), CORS allow-origin for `http://localhost:5173` + `x-request-id` present, 404/400 error envelopes exact, frontend dev server (port 5173) loads and its health widget shows "Backend: OK (ok)" with the backend up and the unavailable alert (no hang) with it stopped. No real database was created or needed for M1 (owner-held PostgreSQL setup precedes M2 schema work). Only then was M1 marked complete; M2 was **not** started.
+- **2026-12-09 — M1 complete (integration consolidation, PR #4):** Verified the merged application end to end and consolidated shared documentation (PR #4, `docs/m1-integration-consolidation` branch): root README rewritten for the actual two-package layout, OD-1 resolved by ADR-011 (two standalone packages, no npm workspaces, no shared-types package, single CI workflow), PLANNING/ROADMAP/STATUS synchronized, API/architecture/database docs corrected to implemented-vs-planned reality. Acceptance re-verified locally on the merged code: backend lint ✅ typecheck ✅ tests 25/25 ✅ build ✅; frontend lint ✅ typecheck ✅ tests 45/45 ✅ build ✅ audit ✅ 0 critical; live smoke — backend health `{"success":true,"data":{"status":"ok"}}` (also verified with **no** `DATABASE_URL` and no live database: Prisma connects lazily, health is dependency-free), CORS allow-origin for `http://localhost:5173` + `x-request-id` present, 404/400 error envelopes exact, frontend dev server (port 5173) loads and its health widget shows "Backend: OK (ok)" with the backend up and the unavailable alert (no hang) with it stopped. No real database was created or needed for M1 (owner-held PostgreSQL setup precedes M2 schema work). Only then was M1 marked complete; M2 was **not** started.
+- **2026-12-10 — M-OSS PR-A licensing implemented (PR #5):** Added the canonical Apache-2.0 text as root `LICENSE` (appendix: Copyright 2026 Debashis Behera and Soubhagya Behera; each contributor retains copyright in their own original contributions — no ownership transfer), recorded the decision in ADR-012 (OD-9 resolved), updated the README License section and CHANGELOG. No `NOTICE` file initially (deferred until attribution/distribution requires it); no CLA/DCO requirement. License text verified against the official Apache source (SHA-256 `CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30`; identical except for the completed appendix copyright line). M-OSS remaining work (PR-B community/security files, PR-C planning record) has **not** been started; M2 remains pending and was not started.
 
 ## In-Progress Work
 
-- None. M1 completed with the consolidation PR above (pending its merge); M2 has not started.
+- **M-OSS (PR-A licensing only, PR #5):** Apache-2.0 adoption submitted for review on `docs/m-oss-licensing` (PR #5). PR-B/PR-C not started; M2 has not started.
 
 ## Pending Work
 
-- M2–M12 in full (see PLANNING.md for tasks/deliverables/acceptance criteria per milestone), starting with M2 on owner authorization.
-- Open decisions OD-2…OD-9 (DECISIONS.md) to resolve in their target milestones (M2 auth/enum details, M3 scopes, M5 storage, M8 queue params + scheduler, M12 provider). OD-1 is resolved (ADR-011).
+- M2–M12 in full (see PLANNING.md for tasks/deliverables/acceptance criteria per milestone), starting with M2 after M-OSS completion on owner authorization. (M-OSS itself is the current milestone — see above.)
+- Open decisions OD-2…OD-8 (DECISIONS.md) to resolve in their target milestones (M2 auth/enum details, M3 scopes, M5 storage, M8 queue params + scheduler, M12 provider). OD-1 is resolved (ADR-011); OD-9 is resolved (ADR-012, Apache-2.0).
 
 ## Known Issues
 
@@ -74,14 +75,13 @@
 7. Crash-after-Gmail-accept-before-record residual duplicate risk: mitigations designed (dedupe_key, lease, thread checks); residual risk documented in SYSTEM_DESIGN §8 — final approach confirmed in M8/M9 tests.
 8. Managed Postgres provider + pooling mode → M12 (OD-8); verify pooled-endpoint requirements then.
 9. Google consent-screen publishing requirements (test-mode user/token-lifetime limits) → verify with Google's current docs in M3/M12; potential launch blocker if unresolved.
-10. Project license → owners, before any public release (OD-9).
-11. Antivirus scanning for resume uploads: out of MVP scope (owner-only files); revisit if sharing is added.
+10. Antivirus scanning for resume uploads: out of MVP scope (owner-only files); revisit if sharing is added.
 
 ## Next Action
 
-1. Merge this consolidation PR after symmetric review (author `soubhagya-behera` → reviewer `debashis-behera-java`); merge is a human action after approval.
+1. Merge PR #5 (M-OSS PR-A licensing) after symmetric review (author `debashis-behera-java` → reviewer `soubhagya-behera`); merge is a human action after approval.
 2. Owner creates the local development PostgreSQL database (owner-held step; credentials never committed) when ready for M2 schema work.
-3. On explicit owner authorization, start **M2** (authentication + initial Prisma schema/migrations) per PLANNING.md, recording OD-2/OD-3 decisions as ADRs first.
+3. After M-OSS is completed and on explicit owner authorization, start **M2** (authentication + initial Prisma schema/migrations) per PLANNING.md, recording OD-2/OD-3 decisions as ADRs first.
 4. **Do not** configure Gmail OAuth or deploy outside their milestones (M3/M12).
 
 ## How to Update This File

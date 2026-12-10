@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **M-OSS licensing (PR-A):** adopted the Apache License, Version 2.0 — added the
+  canonical license text as root `LICENSE` (© 2026 Debashis Behera and Soubhagya
+  Behera; each contributor retains copyright in their own contributions) and
+  documented the decision in ADR-012. No `NOTICE` file initially (deferred); no
+  CLA/DCO requirement.
 - **M1 complete — repository and application setup** (PR #1 mandatory PR workflow;
   PR #2 backend foundation, merged `3506caa`; PR #3 frontend foundation, merged
   `115a60c`; integration consolidation in this change):
