@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **M-OSS community & security documentation (PR-B):** added root
+  `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1; concerns handled privately via
+  GitHub with both maintainers) and root `SECURITY.md` (private vulnerability
+  reporting policy for pre-1.0, latest `develop` only; linked to the technical
+  `docs/SECURITY.md`), external-contributor fork-and-PR guidance in
+  `CONTRIBUTING.md` (Apache-2.0 contributions with contributor copyright
+  retained; no CLA/DCO; symmetric maintainer review, human merge only), and
+  cross-references from `README.md`. M-OSS is not complete (PR-C pending).
 - **M-OSS licensing (PR-A):** adopted the Apache License, Version 2.0 — added the
   canonical license text as root `LICENSE` (© 2026 Debashis Behera and Soubhagya
   Behera; each contributor retains copyright in their own contributions) and
