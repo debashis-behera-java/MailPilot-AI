@@ -3,7 +3,7 @@
 > **Read this first when resuming work** (after README.md and AGENTS.md). Update this file after every completed task (AGENTS.md rule 6). Never mark incomplete work complete.
 
 - **Last updated:** 2026-12-10
-- **Current milestone:** M2 — Authentication ⬜ **pending** (next; requires owner authorization + OD-2/OD-3 decisions). M1 is complete (see Completed Work).
+- **Current milestone:** M-OSS (Open Source Readiness) 🔄 **in progress** — unnumbered milestone between M1 and M2. M1 is complete (see Completed Work). **M2 (Authentication) is the next numbered milestone and remains pending until M-OSS is completed and the owner authorizes M2** (OD-2/OD-3 decisions first).
 - **Current phase:** M-OSS PR-A licensing review on branch `docs/m-oss-licensing` (PR #5 targeting `develop`); PR #1 (mandatory PR workflow), PR #2 (M1 backend foundation), PR #3 (M1 frontend foundation), and PR #4 (M1 integration consolidation, merged `bdf22ae`) are all merged. M-OSS is **not** complete (PR-B/PR-C pending); M2 has not started.
 - **Overall progress:** 2 of 13 milestones complete (M0, M1); M2–M12 pending. Application code: runnable frontend + backend foundations with a verified live health integration — no auth, Gmail, campaigns, database models, or deployment yet (M2+).
 
@@ -49,7 +49,7 @@
 
 ## Pending Work
 
-- M2–M12 in full (see PLANNING.md for tasks/deliverables/acceptance criteria per milestone), starting with M2 on owner authorization.
+- M2–M12 in full (see PLANNING.md for tasks/deliverables/acceptance criteria per milestone), starting with M2 after M-OSS completion on owner authorization. (M-OSS itself is the current milestone — see above.)
 - Open decisions OD-2…OD-8 (DECISIONS.md) to resolve in their target milestones (M2 auth/enum details, M3 scopes, M5 storage, M8 queue params + scheduler, M12 provider). OD-1 is resolved (ADR-011); OD-9 is resolved (ADR-012, Apache-2.0).
 
 ## Known Issues
@@ -81,7 +81,7 @@
 
 1. Merge PR #5 (M-OSS PR-A licensing) after symmetric review (author `debashis-behera-java` → reviewer `soubhagya-behera`); merge is a human action after approval.
 2. Owner creates the local development PostgreSQL database (owner-held step; credentials never committed) when ready for M2 schema work.
-3. On explicit owner authorization, start **M2** (authentication + initial Prisma schema/migrations) per PLANNING.md, recording OD-2/OD-3 decisions as ADRs first.
+3. After M-OSS is completed and on explicit owner authorization, start **M2** (authentication + initial Prisma schema/migrations) per PLANNING.md, recording OD-2/OD-3 decisions as ADRs first.
 4. **Do not** configure Gmail OAuth or deploy outside their milestones (M3/M12).
 
 ## How to Update This File
