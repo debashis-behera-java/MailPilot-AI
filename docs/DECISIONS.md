@@ -91,11 +91,24 @@ Initial decisions (M0) record the confirmed baseline from the project brief.
 - **Consequences:** (+) Runnable, tested backend skeleton with CI (`.github/workflows/ci.yml`: lint, typecheck, test, build, critical-audit gate). (−) Two known residuals, recorded honestly: (a) npm 10.8.2's arborist crashes (`edgesOut`) resolving vitest 5 peer sets, so vitest is pinned to ^4.1.12 — revisit on newer npm; (b) `npm audit` reports 4 **high** (0 critical) via the Prisma CLI tooling chain (`@prisma/config` → `effect`/`deepmerge-ts`) at M1 — dev/build-time only, no criticals; a Prisma major bump is an M11/M12 hardening candidate. Revisit frontend layout + workspaces when the M1 frontend scaffold lands.
 - **Revisit trigger:** Frontend scaffolding (completes OD-1), or M2 when the real Prisma schema lands.
 
+## ADR-011 — Repository layout: two standalone packages, one CI workflow (M1 complete)
+
+- **Status:** Accepted (M1, integration consolidation)
+- **Context:** OD-1 asked for the monorepo/folder layout and shared-types strategy. ADR-010 decided the backend slice (standalone `backend/` package) and deferred the frontend layout/workspaces question. Both foundations have now landed and merged (backend PR #2, frontend PR #3), so the layout can be settled on actual evidence rather than projection.
+- **Decision:**
+  - **Two standalone npm packages, no npm workspaces:** `backend/` (Node.js + Express + TypeScript, ESM) and `frontend/` (React + Vite + TypeScript + Tailwind CSS), each with its own `package.json`/lockfile, scripts, and ESLint/TypeScript configuration. There is **no root workspace package** and **no shared-types package** in the actual repository.
+  - Type sharing is by contract, not by package: the frontend mirrors the documented envelope/API shapes in `frontend/src/lib/apiClient.ts` (runtime-validated at the boundary) and the backend owns the shapes in `backend/src/`. Contract tests on both sides keep them in sync (DEVELOPMENT_GUIDELINES §1 approach until/unless a future ADR adopts generated/shared types).
+  - **One GitHub CI workflow** (`.github/workflows/ci.yml`) with independent `backend` and `frontend` jobs (separate working directories, caches, `npm ci` from each committed lockfile; lint, typecheck, tests, build, and `npm audit --audit-level=critical` per app).
+  - Local defaults that the packages agree on: backend port **4000** under `/api/v1`, frontend Vite dev port **5173**, backend development CORS default `http://localhost:5173` (production origins required in `ALLOWED_ORIGINS`).
+- **Alternatives considered:** npm-workspaces monorepo with a shared `types`/`contracts` package (rejected for M1: the two apps share no code today beyond JSON shapes, and workspace tooling would add install/CI complexity without a current consumer); single root package (rejected: conflicting dev/build tooling and the confirmed independent-app deployment model).
+- **Consequences:** (+) Each app installs, builds, tests, and audits independently (a frontend-only change does not force a backend install in its job); matches how PR #2/PR #3 actually landed and how CI runs today. (−) JSON contract shapes are duplicated across the two packages and must be kept in sync manually (mitigated by runtime validation on the frontend and contract tests on both sides). (−) No atomic cross-package refactors until a workspace/shared package is deliberately adopted.
+- **Revisit trigger:** A second frontend/backend consumer of shared types appears, generated API types become worthwhile, or workspace-level tooling pain is measured — any move to workspaces or a shared-types package requires a new ADR superseding this one. ADR-010 remains the historical record of the backend-only decision and is not rewritten.
+
 ## Open / Proposed Decisions (resolve in named milestones, then append ADRs)
 
 | # | Question | Target milestone |
 |---|---|---|
-| OD-1 | Monorepo layout & frontend/backend folder structure; shared-types strategy — **backend decided (ADR-010: standalone `backend/` package); frontend layout + workspaces still open** | M1 (remainder) |
+| OD-1 | Monorepo layout & frontend/backend folder structure; shared-types strategy — **resolved (ADR-011: two standalone packages, no workspaces, no shared-types package, single CI workflow)** | M1 ✅ |
 | OD-2 | JWT delivery (httpOnly cookie vs bearer storage) + refresh strategy (SECURITY.md §1) | M2 |
 | OD-3 | PG enum strategy; `updated_at` mechanism; ownership-invariant enforcement style (DATABASE_DESIGN §15) | M2 |
 | OD-4 | Gmail OAuth scope list (send + tracking reads) | M3 |

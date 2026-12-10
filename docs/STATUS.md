@@ -3,16 +3,16 @@
 > **Read this first when resuming work** (after README.md and AGENTS.md). Update this file after every completed task (AGENTS.md rule 6). Never mark incomplete work complete.
 
 - **Last updated:** 2026-12-09
-- **Current milestone:** M1 — Repository and application setup 🔄 **in progress** (backend foundation implemented; frontend scaffold pending)
-- **Current phase:** M1 backend foundation on branch `feat/m1-backend-foundation` (PR targeting `develop`); M0 and the mandatory PR workflow (PR #1) are merged.
-- **Overall progress:** 1 of 13 milestones complete (M0); M1 in progress. Application code: backend skeleton only (health endpoint + infrastructure) — no auth, Gmail, campaigns, or frontend yet.
+- **Current milestone:** M2 — Authentication ⬜ **pending** (next; requires owner authorization + OD-2/OD-3 decisions). M1 is complete (see Completed Work).
+- **Current phase:** M1 integration consolidation on branch `docs/m1-integration-consolidation` (PR targeting `develop`); PR #1 (mandatory PR workflow), PR #2 (M1 backend foundation), and PR #3 (M1 frontend foundation) are all merged.
+- **Overall progress:** 2 of 13 milestones complete (M0, M1); M2–M12 pending. Application code: runnable frontend + backend foundations with a verified live health integration — no auth, Gmail, campaigns, database models, or deployment yet (M2+).
 
 ## Milestone Tracker
 
 | Milestone | Title | Status |
 |---|---|---|
 | M0 | Documentation and project foundation | ✅ Complete |
-| M1 | Repository and application setup | 🔄 In progress (backend foundation done; frontend scaffold pending) |
+| M1 | Repository and application setup | ✅ Complete (backend PR #2 + frontend PR #3 merged; consolidation in this PR) |
 | M2 | Authentication | ⬜ Pending |
 | M3 | Gmail OAuth integration | ⬜ Pending |
 | M4 | Recruiter management and CSV import | ⬜ Pending |
@@ -38,24 +38,30 @@
 
 - **2026-12-09 — M1 backend review corrections (PR #2):** Addressed independent backend review feedback on `feat/m1-backend-foundation` (no M2+ work): raw exception messages are no longer logged (`errorHandler`, `index` log safe error names/categories + correlation id only); logger redaction normalized so `databaseUrl`/`x-api-key` are covered, circular metadata is handled, and reserved entry fields cannot be overwritten; `validate` no longer assigns to Express 4's getter-backed `req.query` (own data property via `Object.defineProperty`); `requestLogger` now runs before `express.json` so malformed-JSON requests are correlated and carry `x-request-id`; an explicit `ALLOWED_ORIGINS` is required in production. Added regression tests (secret-leak logging, query/params validation, malformed-JSON correlation, key-normalization/circular/reserved-key redaction, production origins). Local verification: lint ✅, typecheck ✅, tests 25/25 ✅, build ✅, `npm audit --audit-level=critical` ✅ (same 4 high in the Prisma CLI tooling chain — ADR-010).
 - **2026-12-09 — M1 backend foundation implemented (PR pending review):** Standalone `backend/` package (Node 20 + Express 4 + TypeScript strict ESM): `createApp()` factory, `GET /api/v1/health`, zod env config (fail-fast in production), structured JSON logger with secret redaction, centralized error envelope, CORS allowlist, `validate` middleware, graceful shutdown, Prisma tooling-only schema (no models — M2), `.env.example` placeholders, Vitest+Supertest suite (16 tests), ESLint, GitHub CI workflow. Local validation: lint ✅, typecheck ✅, tests 16/16 ✅, build ✅, built-server health smoke ✅, `npm audit --audit-level=critical` ✅ (4 high remain in the Prisma CLI tooling chain — see ADR-010). Frontend scaffold is the remaining M1 item, so M1 is **not** marked complete.
+- **2026-12-09 — M1 backend foundation merged (PR #2):** Merged to `develop` as merge commit `3506caa` (head `d22d1c2`, including the review-correction commit above). Backend suite at merge: 25/25 tests ✅.
+- **2026-12-09 — M1 frontend foundation merged (PR #3):** Merged to `develop` as merge commit `115a60c` (head `2ae7bb8`). Standalone `frontend/` package (React 19 + Vite 6 + TypeScript strict + Tailwind CSS v3 + React Router v7): app shell/layout/routing (Home + catch-all Not Found), runtime-validated API client (whole-request timeout incl. body parsing, caller `AbortSignal` with `REQUEST_ABORTED` vs `REQUEST_TIMEOUT`, envelope + health-shape validation), `HealthStatus` widget with abort-on-cleanup, Vitest + Testing Library suite. Independent-review corrections in `2ae7bb8` (timeout lifecycle, envelope validation, cancellation, CI audit gate, single consolidated `ci.yml` with independent backend/frontend jobs, stale-reference cleanup). Frontend verification at merge: lint ✅, typecheck ✅, tests 45/45 ✅, build ✅, `npm audit --audit-level=critical` ✅ 0 vulnerabilities; consolidated GitHub CI on the merged head: both jobs ✅.
+- **2026-12-09 — M1 complete (integration consolidation, this PR):** Verified the merged application end to end and consolidated shared documentation (this `docs/m1-integration-consolidation` PR): root README rewritten for the actual two-package layout, OD-1 resolved by ADR-011 (two standalone packages, no npm workspaces, no shared-types package, single CI workflow), PLANNING/ROADMAP/STATUS synchronized, API/architecture/database docs corrected to implemented-vs-planned reality. Acceptance re-verified locally on the merged code: backend lint ✅ typecheck ✅ tests 25/25 ✅ build ✅; frontend lint ✅ typecheck ✅ tests 45/45 ✅ build ✅ audit ✅ 0 critical; live smoke — backend health `{"success":true,"data":{"status":"ok"}}` (also verified with **no** `DATABASE_URL` and no live database: Prisma connects lazily, health is dependency-free), CORS allow-origin for `http://localhost:5173` + `x-request-id` present, 404/400 error envelopes exact, frontend dev server (port 5173) loads and its health widget shows "Backend: OK (ok)" with the backend up and the unavailable alert (no hang) with it stopped. No real database was created or needed for M1 (owner-held PostgreSQL setup precedes M2 schema work). Only then was M1 marked complete; M2 was **not** started.
 
 ## In-Progress Work
 
-- **M1** — backend foundation submitted for PR review on `feat/m1-backend-foundation`; frontend scaffold (React+Vite+Tailwind) still to do within M1.
+- None. M1 completed with the consolidation PR above (pending its merge); M2 has not started.
 
 ## Pending Work
 
-- M1 remainder (frontend scaffold) and M2–M12 in full (see PLANNING.md for tasks/deliverables/acceptance criteria per milestone).
-- Open decisions OD-1…OD-9 (DECISIONS.md) to resolve in their target milestones (M1 layout, M2 auth/enum details, M3 scopes, M5 storage, M8 queue params + scheduler, M12 provider).
+- M2–M12 in full (see PLANNING.md for tasks/deliverables/acceptance criteria per milestone), starting with M2 on owner authorization.
+- Open decisions OD-2…OD-9 (DECISIONS.md) to resolve in their target milestones (M2 auth/enum details, M3 scopes, M5 storage, M8 queue params + scheduler, M12 provider). OD-1 is resolved (ADR-011).
 
 ## Known Issues
 
-- None in documentation. (Application issues cannot exist yet — no code.)
+- Backend `npm audit` reports 4 **high** (0 critical) via the Prisma CLI tooling chain (`@prisma/config` → `effect`/`deepmerge-ts`) — dev/build-time tooling only; Prisma major bump is an M11/M12 hardening candidate (ADR-010). CI critical-audit gates (both apps) are green.
+- Frontend `ApiError` does not yet surface the backend `x-request-id` correlation header (minor observability follow-up for a feature milestone; backend logs already carry the id).
+- M1 topic branches used the `feat/…` prefix rather than the documented `feature/…` convention; retained as merged — owners to settle the convention going forward (no history rewrite).
 
 ## Blockers
 
-- **Authorization:** M1 backend foundation was owner-authorized and is implemented (PR pending review). The M1 frontend scaffold remains to be done as the next authorized M1 task; M2+ must not start until M1 is complete (AGENTS.md rule 12).
-- **External accounts (future):** Google Cloud project, Vercel project, and managed-Postgres provider selection/credentials are owner-held steps needed by M3/M12 — not blockers for M1/M2.
+- **Authorization:** M1 is complete and merged. M2 must not start until a project owner explicitly authorizes it (AGENTS.md rule 12); the natural first M2 steps are the OD-2 (JWT delivery/refresh) and OD-3 (enum/`updated_at`) decisions.
+- **Local database (owner-held, needed for M2):** the owner has PostgreSQL + pgAdmin installed and will create the development database when M2 schema work begins. M1 deliberately required no live database (tooling-only Prisma; health endpoint is dependency-free — verified with no `DATABASE_URL` set and no database listening).
+- **External accounts (future):** Google Cloud project, Vercel project, and managed-Postgres provider selection/credentials are owner-held steps needed by M3/M12 — not blockers for M1.
 
 ## Open Questions (unresolved — do not invent answers)
 
@@ -73,9 +79,10 @@
 
 ## Next Action
 
-1. `soubhagya-behera` reviews the M1 backend-foundation PR (target `develop`); merge is a human action after approval.
-2. Next M1 task on its own branch: frontend scaffold (React+Vite+TS+Tailwind) per PLANNING.md M1, completing OD-1 (frontend layout/workspaces). Only then mark M1 complete.
-3. **Do not start M2** (auth/schema) until M1 is complete; do not configure Gmail OAuth or deploy outside their milestones.
+1. Merge this consolidation PR after symmetric review (author `soubhagya-behera` → reviewer `debashis-behera-java`); merge is a human action after approval.
+2. Owner creates the local development PostgreSQL database (owner-held step; credentials never committed) when ready for M2 schema work.
+3. On explicit owner authorization, start **M2** (authentication + initial Prisma schema/migrations) per PLANNING.md, recording OD-2/OD-3 decisions as ADRs first.
+4. **Do not** configure Gmail OAuth or deploy outside their milestones (M3/M12).
 
 ## How to Update This File
 

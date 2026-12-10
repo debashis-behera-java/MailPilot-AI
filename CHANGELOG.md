@@ -11,13 +11,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **M1 complete — repository and application setup** (PR #1 mandatory PR workflow;
+  PR #2 backend foundation, merged `3506caa`; PR #3 frontend foundation, merged
+  `115a60c`; integration consolidation in this change):
+  - Backend (`backend/`): Express + TypeScript skeleton, `GET /api/v1/health`,
+    validated config, redacting JSON logger, error envelopes, CORS allowlist,
+    request validation, graceful shutdown, Prisma tooling only (no models — M2).
+  - Frontend (`frontend/`): React + Vite + TypeScript + Tailwind shell with
+    routing/layout, runtime-validated API client (whole-request timeout, caller
+    cancellation), and a live backend-health widget.
+  - Single consolidated CI workflow (`.github/workflows/ci.yml`) with independent
+    backend/frontend jobs (lint, typecheck, tests, build, critical audit);
+    backend 25 tests and frontend 45 tests passing; live two-server smoke verified.
+  - Layout decided in ADR-011: two standalone packages, no npm workspaces, no
+    shared-types package (OD-1 resolved).
 - M1 backend foundation (`backend/`): Node.js + Express + TypeScript (strict ESM)
   skeleton with `createApp()` factory, `GET /api/v1/health`, zod-validated env
   config, structured JSON logging with secret redaction, centralized error
   envelope, CORS allowlist, request-validation middleware, graceful shutdown,
   Prisma tooling-only setup (no models yet — M2), `.env.example` placeholders,
-  Vitest/Supertest tests, ESLint, and a GitHub CI workflow (ADR-010). Frontend
-  scaffold remains the pending M1 remainder; M1 is not yet complete.
+  Vitest/Supertest tests, ESLint, and a GitHub CI workflow (ADR-010). (Frontend
+  scaffold completed subsequently in PR #3 — see the M1 completion entry above.)
 
 - Complete project documentation foundation (Milestone M0):
   - `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.gitignore`
@@ -47,8 +61,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Notes
 
-- No application code, database schema/migrations, OAuth configuration, or deployment
-  has been created. All application milestones (M1–M12) remain pending.
+- M1 foundation application code exists (frontend + backend skeletons with a verified
+  health integration). No database models/migrations, authentication, OAuth
+  configuration, Gmail integration, or deployment has been created yet — those
+  begin in M2. Milestones M2–M12 remain pending.
 - Hosting plan limits (Vercel Functions/cron, database provider) are to be verified
   at deployment time — see `docs/DEPLOYMENT.md` open questions.
 

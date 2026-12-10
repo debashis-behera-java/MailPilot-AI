@@ -16,7 +16,7 @@
 
 - GitHub is the source of truth; Vercel Git integration deploys previews per PR/branch and production from `main`.
 - `develop` → staging/preview environment; `main` → production. Promotions follow COLLABORATION.md (reviewed PRs only).
-- Monorepo vs separate apps: decided in M1 (single repo with frontend/backend folders is the working assumption — record final layout + rationale in DECISIONS.md).
+- Monorepo vs separate apps: decided in M1 (ADR-011 in [DECISIONS.md](DECISIONS.md)): single repository with two standalone packages (`frontend/`, `backend/`), no npm workspaces.
 
 ## 3. Environment Variables (names only — values live in platform stores)
 

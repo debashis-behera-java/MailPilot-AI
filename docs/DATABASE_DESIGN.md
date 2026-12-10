@@ -1,6 +1,6 @@
 # Database Design — MailPilot AI (Planned)
 
-> **Status:** Design only. No Prisma schema, migrations, or database implementation exists yet (M1/M2+ deliverables). Types below are PostgreSQL types; Prisma mapping is decided when the schema is implemented.
+> **Status:** Design only. Prisma **tooling** exists since M1 (`backend/prisma/schema.prisma`: generator + datasource, no models) but there are **no application models, migrations, or database implementation yet** — the schema lands in M2 (see [STATUS.md](STATUS.md)). Types below are PostgreSQL types; Prisma mapping is decided when the schema is implemented.
 
 ## 1. Conventions
 

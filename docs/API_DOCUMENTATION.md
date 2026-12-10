@@ -1,6 +1,6 @@
-# API Documentation — MailPilot AI (Planned)
+# API Documentation — MailPilot AI
 
-> ⚠️ **All endpoints below are PLANNED, not implemented.** No server code exists yet (see [STATUS.md](STATUS.md)). This document is the contract M1+ implementation must follow; deviations require updating this file in the same PR (+ ADR if architectural).
+> **Implementation status (M1 complete, 2026-12-09):** `GET /api/v1/health` is **implemented** (backend PR #2) in the standard envelope below, with the actual error codes `NOT_FOUND`, `INVALID_JSON`, `VALIDATION_ERROR`, and `INTERNAL_ERROR` emitted by the M1 backend. **Every other endpoint below remains PLANNED** for its milestone (M2–M10) and must not be assumed to exist. This document is the contract implementation must follow; deviations require updating this file in the same PR (+ ADR if architectural).
 
 ## 1. Conventions
 
@@ -29,11 +29,13 @@ Never return stack traces, SQL, tokens, or password hashes. Full rules: [DEVELOP
 
 ## 2. Health
 
-### `GET /health` — planned
+### `GET /health` — implemented (M1)
+
+Full path with the §1 base prefix: **`GET /api/v1/health`**.
 
 - **Purpose:** liveness probe for hosting/monitoring.
-- **Auth:** none.
-- **Response 200:** `{ "success": true, "data": { "status": "ok" } }` (no internal details).
+- **Auth:** none. Dependency-free in M1: process liveness only — no database or external service is contacted.
+- **Response 200:** `{ "success": true, "data": { "status": "ok" } }` (no internal details). Responses also carry an `x-request-id` correlation header (backend `requestLogger` middleware).
 
 ## 3. Authentication
 
@@ -225,4 +227,4 @@ This endpoint is the seam that later becomes a standalone worker entry point. It
 
 ## 12. Endpoint Status Summary
 
-Every endpoint above is **planned**. Implementation milestones: auth M2 · Gmail M3 · recruiters M4 · resumes M5 · templates M6 · campaigns M7 · queue M8 · sending M9 · tracking M10 · hardening M11.
+**Implemented:** health (`GET /api/v1/health`, M1). **Planned:** every other endpoint above. Implementation milestones: auth M2 · Gmail M3 · recruiters M4 · resumes M5 · templates M6 · campaigns M7 · queue M8 · sending M9 · tracking M10 · hardening M11.

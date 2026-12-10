@@ -37,15 +37,15 @@ Key properties:
 ## 2. Frontend Architecture
 
 - **Stack:** React + Vite + TypeScript + Tailwind CSS.
-- **Type:** Single-page application served as static assets (Vercel). All data via the JSON API; the frontend never holds Gmail tokens.
-- **Structure (planned, M1):** route-based pages (auth, dashboard, recruiters, resumes, templates, campaigns, campaign detail/analytics, settings/Gmail connection), a small API client module, shared UI components, and form-validation utilities mirroring server rules.
+- **Type:** Single-page application served as static assets (target hosting: Vercel; no deployment exists yet — deployment is M12). All data via the JSON API; the frontend never holds Gmail tokens.
+- **Structure:** M1 foundation implemented in `frontend/` — route-based shell (`layout → Home / Not Found`), a small API client module (`src/lib/apiClient.ts`, runtime-validated envelopes, whole-request timeout + caller cancellation), and shared layout components. Feature pages (auth, dashboard, recruiters, resumes, templates, campaigns, campaign detail/analytics, settings/Gmail connection) arrive per milestone (M2+); form-validation utilities come with the first forms.
 - **Auth handling:** JWT stored per SECURITY.md guidance; attaches `Authorization: Bearer …`; on 401, clears session and redirects to login. Route guards are UX only — authorization is enforced server-side.
 - **Responsibilities:** rendering, client validation, instant feedback, file-picker/upload UX, charts/counts from API responses. The frontend never decides sendability (suppression, quotas, token validity are server truths).
 
 ## 3. Backend Architecture
 
-- **Stack:** Node.js + Express.js + TypeScript, deployed as Vercel Functions (serverless request handlers) behind a single API entry point.
-- **Layering (planned):**
+- **Stack:** Node.js + Express.js + TypeScript. **Target deployment:** Vercel Functions (serverless request handlers) behind a single API entry point. **M1 status:** transport-agnostic `createApp()` factory with local `listen()` only and no Vercel-specific code — the concrete Function adapter is M12 deployment work (ADR-010); no deployment exists yet.
+- **Layering (target; M1 implements the `routes/` health route, the `middleware/` and `lib/` foundations — `services/`, `controllers/`, crypto, and mail layers arrive in their milestones):**
   - `routes/` — HTTP wiring only (method, path, auth/validation middleware).
   - `controllers/` (or route handlers) — request/response shaping.
   - `services/` — business logic: auth, gmail, recruiters/import, resumes, templates, campaigns, queue processing, tracking.
@@ -56,7 +56,7 @@ Key properties:
 ## 4. Database Architecture
 
 - **PostgreSQL + Prisma ORM.** Relational model fits the domain (users → templates/resumes/campaigns → recipients → queue → logs) and provides transactions, unique constraints, and row locking needed for a correct queue.
-- Tables (planned): `users`, `oauth_accounts`, `recruiters`, `resumes`, `email_templates`, `campaigns`, `campaign_recipients`, `email_queue`, `email_logs`, `suppression_list`. Full design: [DATABASE_DESIGN.md](DATABASE_DESIGN.md). **No Prisma schema/migrations exist yet.**
+- Tables (planned): `users`, `oauth_accounts`, `recruiters`, `resumes`, `email_templates`, `campaigns`, `campaign_recipients`, `email_queue`, `email_logs`, `suppression_list`. Full design: [DATABASE_DESIGN.md](DATABASE_DESIGN.md). **M1 status:** Prisma tooling exists (`backend/prisma/schema.prisma` — generator + PostgreSQL datasource, shared client module) with **no models and no migrations**; the application schema lands in M2.
 - **Connection management in serverless:** use a pooling strategy appropriate to the managed provider (e.g. provider-side pooler / PgBouncer-style endpoint) and a single shared Prisma client per function instance. Exact provider and pool settings are deployment decisions to verify in M12 (see DEPLOYMENT.md open questions).
 - **Migrations:** Prisma Migrate, applied deliberately (never auto-applied silently in production functions at request time).
 
@@ -119,7 +119,7 @@ flowchart TB
     EXT[External scheduler<br/>fallback if cron limits bind] -.-> FN
 ```
 
-- Frontend and API deploy from the same repository (monorepo layout decided in M1; exact folder structure is an M1 deliverable, not invented here).
+- Frontend and API deploy from the same repository as two standalone packages (`frontend/`, `backend/` — layout decided in M1, see ADR-011 in [DECISIONS.md](DECISIONS.md); no npm workspaces).
 - PostgreSQL is hosted by a managed provider chosen at deployment time (connection string via env; pooling per §4).
 - Secrets live only in platform env vars (see SECURITY.md / DEPLOYMENT.md). Nothing secret is committed.
 - Environments: at minimum production + preview/dev. Google OAuth redirect URIs must be registered per environment in Google Cloud Console.
