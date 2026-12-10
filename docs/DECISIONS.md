@@ -104,6 +104,20 @@ Initial decisions (M0) record the confirmed baseline from the project brief.
 - **Consequences:** (+) Each app installs, builds, tests, and audits independently (a frontend-only change does not force a backend install in its job); matches how PR #2/PR #3 actually landed and how CI runs today. (−) JSON contract shapes are duplicated across the two packages and must be kept in sync manually (mitigated by runtime validation on the frontend and contract tests on both sides). (−) No atomic cross-package refactors until a workspace/shared package is deliberately adopted.
 - **Revisit trigger:** A second frontend/backend consumer of shared types appears, generated API types become worthwhile, or workspace-level tooling pain is measured — any move to workspaces or a shared-types package requires a new ADR superseding this one. ADR-010 remains the historical record of the backend-only decision and is not rewritten.
 
+## ADR-012 — License: Apache License 2.0 (M-OSS)
+
+- **Status:** Accepted (M-OSS, PR-A)
+- **Context:** OD-9 (project license) was left to the owners before any public release. The repository is now public with merged frontend/backend foundations, and the M-OSS milestone requires an explicit, established license before external contributions are invited.
+- **Decision:**
+  - Adopt the **Apache License, Version 2.0** for the MailPilot AI project. The root `LICENSE` file contains the complete canonical license text obtained from the official Apache source (https://www.apache.org/licenses/LICENSE-2.0.txt), with the appendix completed as `Copyright 2026 Debashis Behera and Soubhagya Behera`.
+  - Copyright attribution: **Debashis Behera and Soubhagya Behera (2026)**. Both maintainers explicitly agreed to Apache-2.0 licensing and this attribution.
+  - **Each contributor retains copyright ownership of their own original contributions.** Nothing in this decision transfers ownership; contributions merged into this repository are distributed under Apache-2.0 (inbound = outbound expectation, documented in CONTRIBUTING.md requirements for external contributors in the subsequent M-OSS community-files work).
+  - **No `NOTICE` file is introduced initially.** Per the owners' decision, a NOTICE file will be added only if a future distribution or attribution requirement makes it necessary (e.g. Apache-2.0 §4(d) redistribution handling or bundled third-party notices).
+  - **No CLA and no DCO requirement** is introduced at this stage.
+- **Alternatives considered:** MIT License (also permissive and established, but without Apache-2.0's express patent grant and contributor terms); GPL-3.0 (strong copyleft — rejected: the project goals favour permissive adoption and minimal friction for external contributors).
+- **Consequences:** (+) A permissive, widely recognized, established open-source license is in force from the first public contributions, with contributor ownership preserved and no paperwork friction (no CLA/DCO). (−) Permissive terms allow downstream use/modification, including proprietary derivatives, provided license terms are honoured; changing the license later would require consent of the relevant copyright holders. NOTICE deferral means attribution notices for future distributions must be revisited when distribution happens.
+- **Revisit trigger:** First public release/distribution, bundling third-party components with their own notice requirements, or a maintainer proposal to change licensing (which would require a superseding ADR and contributor consent).
+
 ## Open / Proposed Decisions (resolve in named milestones, then append ADRs)
 
 | # | Question | Target milestone |
@@ -116,4 +130,4 @@ Initial decisions (M0) record the confirmed baseline from the project brief.
 | OD-6 | Scheduler choice per verified plan limits (Vercel Cron vs external) | M8/M12 |
 | OD-7 | Resume storage backend (Vercel Blob vs object storage vs volume) | M5/M12 |
 | OD-8 | Managed Postgres provider + pooling mode | M12 |
-| OD-9 | Project license | Owners, pre-public-release |
+| OD-9 | Project license — **resolved (ADR-012: Apache License 2.0, © 2026 Debashis Behera and Soubhagya Behera; no NOTICE initially; no CLA/DCO)** | M-OSS ✅ |

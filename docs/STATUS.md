@@ -2,7 +2,7 @@
 
 > **Read this first when resuming work** (after README.md and AGENTS.md). Update this file after every completed task (AGENTS.md rule 6). Never mark incomplete work complete.
 
-- **Last updated:** 2026-12-09
+- **Last updated:** 2026-12-10
 - **Current milestone:** M2 — Authentication ⬜ **pending** (next; requires owner authorization + OD-2/OD-3 decisions). M1 is complete (see Completed Work).
 - **Current phase:** M1 integration consolidation on branch `docs/m1-integration-consolidation` (PR targeting `develop`); PR #1 (mandatory PR workflow), PR #2 (M1 backend foundation), and PR #3 (M1 frontend foundation) are all merged.
 - **Overall progress:** 2 of 13 milestones complete (M0, M1); M2–M12 pending. Application code: runnable frontend + backend foundations with a verified live health integration — no auth, Gmail, campaigns, database models, or deployment yet (M2+).
@@ -41,15 +41,16 @@
 - **2026-12-09 — M1 backend foundation merged (PR #2):** Merged to `develop` as merge commit `3506caa` (head `d22d1c2`, including the review-correction commit above). Backend suite at merge: 25/25 tests ✅.
 - **2026-12-09 — M1 frontend foundation merged (PR #3):** Merged to `develop` as merge commit `115a60c` (head `2ae7bb8`). Standalone `frontend/` package (React 19 + Vite 6 + TypeScript strict + Tailwind CSS v3 + React Router v7): app shell/layout/routing (Home + catch-all Not Found), runtime-validated API client (whole-request timeout incl. body parsing, caller `AbortSignal` with `REQUEST_ABORTED` vs `REQUEST_TIMEOUT`, envelope + health-shape validation), `HealthStatus` widget with abort-on-cleanup, Vitest + Testing Library suite. Independent-review corrections in `2ae7bb8` (timeout lifecycle, envelope validation, cancellation, CI audit gate, single consolidated `ci.yml` with independent backend/frontend jobs, stale-reference cleanup). Frontend verification at merge: lint ✅, typecheck ✅, tests 45/45 ✅, build ✅, `npm audit --audit-level=critical` ✅ 0 vulnerabilities; consolidated GitHub CI on the merged head: both jobs ✅.
 - **2026-12-09 — M1 complete (integration consolidation, this PR):** Verified the merged application end to end and consolidated shared documentation (this `docs/m1-integration-consolidation` PR): root README rewritten for the actual two-package layout, OD-1 resolved by ADR-011 (two standalone packages, no npm workspaces, no shared-types package, single CI workflow), PLANNING/ROADMAP/STATUS synchronized, API/architecture/database docs corrected to implemented-vs-planned reality. Acceptance re-verified locally on the merged code: backend lint ✅ typecheck ✅ tests 25/25 ✅ build ✅; frontend lint ✅ typecheck ✅ tests 45/45 ✅ build ✅ audit ✅ 0 critical; live smoke — backend health `{"success":true,"data":{"status":"ok"}}` (also verified with **no** `DATABASE_URL` and no live database: Prisma connects lazily, health is dependency-free), CORS allow-origin for `http://localhost:5173` + `x-request-id` present, 404/400 error envelopes exact, frontend dev server (port 5173) loads and its health widget shows "Backend: OK (ok)" with the backend up and the unavailable alert (no hang) with it stopped. No real database was created or needed for M1 (owner-held PostgreSQL setup precedes M2 schema work). Only then was M1 marked complete; M2 was **not** started.
+- **2026-12-10 — M-OSS PR-A licensing implemented (this PR):** Added the canonical Apache-2.0 text as root `LICENSE` (appendix: Copyright 2026 Debashis Behera and Soubhagya Behera; each contributor retains copyright in their own original contributions — no ownership transfer), recorded the decision in ADR-012 (OD-9 resolved), updated the README License section and CHANGELOG. No `NOTICE` file initially (deferred until attribution/distribution requires it); no CLA/DCO requirement. License text verified byte-identical to the official Apache source before the appendix completion. M-OSS remaining work (PR-B community/security files, PR-C planning record) has **not** been started; M2 remains pending and was not started.
 
 ## In-Progress Work
 
-- None. M1 completed with the consolidation PR above (pending its merge); M2 has not started.
+- **M-OSS (PR-A licensing only, this PR):** Apache-2.0 adoption submitted for review on `docs/m-oss-licensing`. PR-B/PR-C not started; M2 has not started.
 
 ## Pending Work
 
 - M2–M12 in full (see PLANNING.md for tasks/deliverables/acceptance criteria per milestone), starting with M2 on owner authorization.
-- Open decisions OD-2…OD-9 (DECISIONS.md) to resolve in their target milestones (M2 auth/enum details, M3 scopes, M5 storage, M8 queue params + scheduler, M12 provider). OD-1 is resolved (ADR-011).
+- Open decisions OD-2…OD-8 (DECISIONS.md) to resolve in their target milestones (M2 auth/enum details, M3 scopes, M5 storage, M8 queue params + scheduler, M12 provider). OD-1 is resolved (ADR-011); OD-9 is resolved (ADR-012, Apache-2.0).
 
 ## Known Issues
 
@@ -74,8 +75,7 @@
 7. Crash-after-Gmail-accept-before-record residual duplicate risk: mitigations designed (dedupe_key, lease, thread checks); residual risk documented in SYSTEM_DESIGN §8 — final approach confirmed in M8/M9 tests.
 8. Managed Postgres provider + pooling mode → M12 (OD-8); verify pooled-endpoint requirements then.
 9. Google consent-screen publishing requirements (test-mode user/token-lifetime limits) → verify with Google's current docs in M3/M12; potential launch blocker if unresolved.
-10. Project license → owners, before any public release (OD-9).
-11. Antivirus scanning for resume uploads: out of MVP scope (owner-only files); revisit if sharing is added.
+10. Antivirus scanning for resume uploads: out of MVP scope (owner-only files); revisit if sharing is added.
 
 ## Next Action
 
