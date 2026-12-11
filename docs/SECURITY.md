@@ -2,8 +2,6 @@
 
 Security is a design requirement, not a later patch. This document states the controls the implementation must realize; milestone M11 is a dedicated hardening pass, but controls are built in from M2 onward.
 
-> **Reporting a vulnerability:** see the repository-root [SECURITY.md](../SECURITY.md) for the reporting policy (private reporting, supported versions). This document describes the technical security architecture and controls — it is not the reporting channel.
-
 ## 1. Authentication (JWT) & Passwords
 
 - **Passwords:** hashed with bcrypt or argon2 (cost/work factor per current guidance at M2 implementation; record choice in DECISIONS.md). Plaintext passwords are never stored, logged, or returned. Hashes are never selected into API responses (`password_hash` excluded by default in serialization).

@@ -6,16 +6,27 @@ Full details: [docs/COLLABORATION.md](docs/COLLABORATION.md) · [docs/DEVELOPMEN
 
 ## External Contributors
 
-Welcome — contributions from outside the maintainer pair are welcome under the rules below. By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md); please report security issues only as described in [SECURITY.md](SECURITY.md), never in public issues.
+Welcome — contributions from outside the maintainer pair are welcome, and maintainers appreciate people proposing improvements. MailPilot AI is a **maintainer-led** open-source project: Debashis and Soubhagya are the two primary maintainers, and they control the project roadmap, priorities, architecture, and development decisions. This approval-first workflow keeps contributions aligned with that roadmap and avoids duplicated or out-of-scope work.
 
 **Licensing:** MailPilot AI is licensed under the [Apache License 2.0](LICENSE). Contributions merged into this repository are distributed under Apache-2.0; **each contributor retains copyright ownership of their own original contributions** (no ownership transfer). **No CLA and no DCO sign-off is required at this stage.**
 
-### Finding work
+### Approval-first workflow
 
-- Look for issues labelled `good first issue` (start here), `help wanted`, or `task`, and comment on the issue before starting so work isn't duplicated. Check the linked milestone in [docs/PLANNING.md](docs/PLANNING.md) — please don't implement features from later milestones.
-- Not sure where to begin? Comment on a labelled issue asking for pointers, or use the bug-report template for a bug you can reproduce.
+External contributions require prior maintainer approval:
 
-### Fork-and-PR workflow
+1. Find an existing issue or **open a new issue** describing the proposed contribution. No particular label is required for an issue to be considered. Check the linked milestone in [docs/PLANNING.md](docs/PLANNING.md) and [docs/STATUS.md](docs/STATUS.md) — please don't implement features from later milestones.
+2. Comment on the issue with the problem, your proposed solution, and the intended scope.
+3. Wait for an **explicit approval** from Debashis or Soubhagya.
+4. A maintainer confirms the scope and may assign the task where GitHub permits.
+5. Only then begin implementation.
+6. Submit a focused pull request targeting `develop` using the existing [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
+7. Wait for maintainer review and approval before merge. Maintainers retain final review, approval, and merge authority; an author never approves their own pull request, and there is no automatic merge.
+
+> Please do not begin implementation or submit a pull request until a maintainer has explicitly approved the proposed work. Pull requests submitted without prior approval may be closed without review.
+
+### Fork-and-PR workflow (after approval)
+
+Once a maintainer has approved the proposed work:
 
 1. **Fork** [debashis-behera-java/MailPilot-AI](https://github.com/debashis-behera-java/MailPilot-AI) on GitHub.
 2. Clone your fork and add the upstream remote (adjust the URL to the upstream repository):
@@ -55,7 +66,7 @@ Report the commands you ran and their results in the PR description — never hi
 
 1. Read [README.md](README.md), [AGENTS.md](AGENTS.md), [docs/STATUS.md](docs/STATUS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/PLANNING.md](docs/PLANNING.md).
 2. Check `docs/STATUS.md` for the current milestone and blockers. **Do not implement a future milestone without the other developer's/owner's authorization.**
-3. Open or claim a GitHub issue for your work (use the bug report / feature request / task templates).
+3. Open or claim a GitHub issue for your work (use the bug report / feature request / task templates); for external contributions, wait for explicit maintainer approval before implementing — see [External Contributors](#external-contributors) above.
 
 ## Branching
 
