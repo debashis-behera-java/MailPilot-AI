@@ -1,6 +1,6 @@
 # Database Design — MailPilot AI (Planned)
 
-> **Status:** Design only. Prisma **tooling** exists since M1 (`backend/prisma/schema.prisma`: generator + datasource, no models) but there are **no application models, migrations, or database implementation yet** — the schema lands in M2 (see [STATUS.md](STATUS.md)). Types below are PostgreSQL types; Prisma mapping is decided when the schema is implemented.
+> **Status:** Design only. Prisma **tooling** exists since M1 (`backend/prisma/schema.prisma`: generator + datasource, no models) but there are **no application models, migrations, or database implementation yet** — the schema lands in M2 (see [STATUS.md](STATUS.md)). M2.1 adds the pooled-runtime (`DATABASE_URL`) / direct-migration (`DIRECT_URL`, Prisma `directUrl`) configuration split (ADR-013) — still no models or migrations. Types below are PostgreSQL types; Prisma mapping is decided when the schema is implemented.
 
 ## 1. Conventions
 

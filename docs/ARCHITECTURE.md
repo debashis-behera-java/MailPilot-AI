@@ -57,7 +57,7 @@ Key properties:
 
 - **PostgreSQL + Prisma ORM.** Relational model fits the domain (users → templates/resumes/campaigns → recipients → queue → logs) and provides transactions, unique constraints, and row locking needed for a correct queue.
 - Tables (planned): `users`, `oauth_accounts`, `recruiters`, `resumes`, `email_templates`, `campaigns`, `campaign_recipients`, `email_queue`, `email_logs`, `suppression_list`. Full design: [DATABASE_DESIGN.md](DATABASE_DESIGN.md). **M1 status:** Prisma tooling exists (`backend/prisma/schema.prisma` — generator + PostgreSQL datasource, shared client module) with **no models and no migrations**; the application schema lands in M2.
-- **Connection management in serverless:** use a pooling strategy appropriate to the managed provider (e.g. provider-side pooler / PgBouncer-style endpoint) and a single shared Prisma client per function instance. Exact provider and pool settings are deployment decisions to verify in M12 (see DEPLOYMENT.md open questions).
+- **Connection management in serverless:** use a pooling strategy appropriate to the managed provider (e.g. provider-side pooler / PgBouncer-style endpoint) and a single shared Prisma client per function instance. Exact provider and pool settings are deployment decisions to verify in M12 (see DEPLOYMENT.md open questions). **M2.1 (ADR-013):** runtime uses pooled `DATABASE_URL` via the module-scope singleton; Prisma migrations use the separate unpooled `DIRECT_URL` (`directUrl`) — the running API never reads `DIRECT_URL`, and no migration runs inside request handlers.
 - **Migrations:** Prisma Migrate, applied deliberately (never auto-applied silently in production functions at request time).
 
 ## 5. Gmail Integration

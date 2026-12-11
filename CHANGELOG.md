@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **M2.1 PostgreSQL/Prisma configuration:** pooled-runtime `DATABASE_URL` vs
+  migration-only `DIRECT_URL` separation (Prisma `directUrl`, ADR-013), validated
+  optional `DIRECT_URL` env handling (runtime startup never depends on it),
+  updated `.env.example`. No models or migrations yet (M2.2/M2.3); existing
+  singleton client lifecycle and dependency-free health endpoint unchanged.
 - **M-OSS licensing (PR-A):** adopted the Apache License, Version 2.0 — added the
   canonical license text as root `LICENSE` (© 2026 Debashis Behera and Soubhagya
   Behera; each contributor retains copyright in their own contributions) and
