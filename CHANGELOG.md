@@ -11,7 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **M-OSS maintainer-led contribution workflow (PR-B, PR #6 — under review):**
+- **M-OSS planning & maintainer-responsibility consolidation (PR-C, in progress on
+  `docs/m-oss-pr-c`):** added the unnumbered M-OSS record to `docs/PLANNING.md`
+  and `docs/ROADMAP.md` (PR-A licensing, PR-B maintainer-led workflow, PR-C
+  consolidation, with measurable completion criteria), corrected `docs/STATUS.md`
+  to the merged PR #5/PR #6 reality, added an issue-first/prior-approval
+  cross-reference in `docs/COLLABORATION.md` §6, and recorded open PR #7
+  accurately as an unmerged M2.1 proposal. Documentation only: Apache-2.0 and
+  the deferred formal Code of Conduct / root security-reporting policy are
+  unchanged (neither is added).
+- **M-OSS maintainer-led contribution workflow (PR-B, PR #6 — merged `b1951d6`):**
   rewritten external-contributor guidance in `CONTRIBUTING.md` for this
   maintainer-led project (Debashis and Soubhagya are the primary maintainers):
   issue-first proposal, explicit maintainer approval before implementation,
@@ -22,7 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CLA/DCO is required. A formal Code of Conduct and a formal external
   security-reporting policy are **deferred** until appropriate reporting
   channels are established and verified — neither is added by this PR.
-  M-OSS is not complete (PR-C pending; M2 not started).
+  M-OSS was not complete on PR-B alone (see the PR-C entry above; nothing
+  from open, unmerged PR #7 (M2.1) is in `develop`).
 - **M-OSS licensing (PR-A):** adopted the Apache License, Version 2.0 — added the
   canonical license text as root `LICENSE` (© 2026 Debashis Behera and Soubhagya
   Behera; each contributor retains copyright in their own contributions) and

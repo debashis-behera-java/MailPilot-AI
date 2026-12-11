@@ -107,6 +107,7 @@ Reviewer selection is **conditional on the PR author's GitHub username**:
 - One issue per task/bug/feature, using the templates in `.github/ISSUE_TEMPLATE/` (bug report, feature request, task).
 - Issues reference milestone + requirement ids where known (e.g. "M8, FR-SEND-02") and acceptance criteria from PLANNING.md.
 - AI agents create/update issues only when instructed; agents always report issue numbers in their end-of-task summary.
+- **External contributors — issue-first, prior approval:** Debashis and Soubhagya are the two primary maintainers and control scope, assignment, roadmap, review, approval, and merging. An external contributor proposes work by finding an existing issue or opening a new one and commenting with the problem, proposed solution, and intended scope, and must wait for explicit approval from either maintainer before implementing — see [CONTRIBUTING.md](../CONTRIBUTING.md) §External Contributors for the full workflow (not duplicated here). A maintainer confirms the scope and may assign the task; approved work then follows §3–§5 above (either maintainer may review external PRs; the symmetric policy in §5 applies to maintainer-authored PRs; the author never self-approves; no automatic merge). No particular issue label is required for a proposal to be considered.
 
 ## 7. Hard Rules
 

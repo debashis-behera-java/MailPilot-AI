@@ -1,6 +1,6 @@
 # Roadmap — MailPilot AI
 
-Milestones M0–M12. **Detailed tasks/dependencies/acceptance criteria/testing live in [PLANNING.md](PLANNING.md)**; live state in [STATUS.md](STATUS.md). As of 2026-12-09, M0 and M1 are complete (backend PR #2 + frontend PR #3 merged; M1 integration consolidated); M2–M12 are pending.
+Milestones M0–M12, plus the unnumbered **M-OSS (Open Source Readiness)** milestone between M1 and M2 (see the table; it does not renumber M0–M12 and is not drawn in the M0–M12 diagram below). **Detailed tasks/dependencies/acceptance criteria/testing live in [PLANNING.md](PLANNING.md)**; live state in [STATUS.md](STATUS.md). As of 2026-12-11, M0 and M1 are complete (backend PR #2 + frontend PR #3 merged; M1 integration consolidated); M-OSS PR-A (PR #5) and PR-B (PR #6, merged `b1951d6`) are merged and PR-C is in progress; M2–M12 have nothing merged into `develop` yet (open PR #7 is an unmerged M2.1 proposal — see [STATUS.md](STATUS.md)).
 
 ```mermaid
 flowchart LR
@@ -20,11 +20,12 @@ flowchart LR
     M3 -.-> M9
 ```
 
-| Milestone | Title | One-line outcome | Status (2026-12-09) |
+| Milestone | Title | One-line outcome | Status (2026-12-11) |
 |---|---|---|---|
 | M0 | Documentation and project foundation | Complete docs foundation (this set) | ✅ Complete |
 | M1 | Repository and application setup | Runnable frontend + backend foundations, Prisma tooling (no live DB in M1), env config, consolidated CI, health check | ✅ Complete (PR #2 backend + PR #3 frontend merged; Prisma tooling only — models in M2) |
-| M2 | Authentication | Register/login/JWT; Prisma schema for users (+ core tables as needed) | ⬜ Pending |
+| M-OSS | Open Source Readiness (unnumbered, between M1 and M2) | Apache-2.0 license; maintainer-led issue-first contribution workflow; consistent planning record | 🔄 In progress — PR-A (PR #5, merged `c2612a7`) + PR-B (PR #6, merged `b1951d6`) done; PR-C in progress. Formal Code of Conduct / root security-reporting policy deferred (not part of completion) |
+| M2 | Authentication | Register/login/JWT; Prisma schema for users (+ core tables as needed) | ⬜ Pending on `develop` (open PR #7 is an unmerged M2.1 proposal; PR-C is the agreed immediate priority) |
 | M3 | Gmail OAuth integration | Connect/disconnect Gmail; encrypted tokens; status/refresh | ⬜ Pending |
 | M4 | Recruiter management & CSV import | CRUD + validated/deduped CSV import with report | ⬜ Pending |
 | M5 | Resume management | Upload/validate/store/list/download/delete (owner-only) | ⬜ Pending |
