@@ -16,6 +16,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   optional `DIRECT_URL` env handling (runtime startup never depends on it),
   updated `.env.example`. No models or migrations yet (M2.2/M2.3); existing
   singleton client lifecycle and dependency-free health endpoint unchanged.
+- **M-OSS maintainer-led contribution workflow (PR-B, PR #6 — merged `b1951d6`):**
+  rewritten external-contributor guidance in `CONTRIBUTING.md` for this
+  maintainer-led project (Debashis and Soubhagya are the primary maintainers):
+  issue-first proposal, explicit maintainer approval before implementation,
+  maintainer-confirmed scope (the task may be assigned), then a focused PR
+  targeting `develop` for maintainer-controlled review, approval, and merging
+  (author never self-approves; no automatic merge). Apache-2.0 terms are
+  unchanged: contributors retain copyright in their own contributions and no
+  CLA/DCO is required. A formal Code of Conduct and a formal external
+  security-reporting policy are **deferred** until appropriate reporting
+  channels are established and verified — neither is added by this PR.
+  M-OSS is not complete (PR-C pending); M2 Database Foundation is in progress
+  separately (M2.1 configuration, this PR).
 - **M-OSS licensing (PR-A):** adopted the Apache License, Version 2.0 — added the
   canonical license text as root `LICENSE` (© 2026 Debashis Behera and Soubhagya
   Behera; each contributor retains copyright in their own contributions) and
