@@ -10,12 +10,15 @@ import { z } from "zod";
  */
 
 /**
- * PostgreSQL connection URL (M2.1): must parse as a postgres URL. The value
- * itself (host/credentials) is never logged — issues carry only field paths
- * and this generic message.
+ * PostgreSQL connection URL (M2.1): must parse as a postgres URL. Surrounding
+ * whitespace (common when pasting values from a secret manager) is trimmed so
+ * the validated value is exactly the value handed to Prisma. The value itself
+ * (host/credentials) is never logged — issues carry only field paths and this
+ * generic message.
  */
 const postgresUrl = z
   .string()
+  .trim()
   .refine(
     (value) => {
       try {

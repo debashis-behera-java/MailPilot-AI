@@ -27,8 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CLA/DCO is required. A formal Code of Conduct and a formal external
   security-reporting policy are **deferred** until appropriate reporting
   channels are established and verified — neither is added by this PR.
-  M-OSS is not complete (PR-C pending); M2 Database Foundation is in progress
-  separately (M2.1 configuration, this PR).
+  M-OSS is not complete (PR-C in progress separately, PR #8 open/unmerged);
+  M2 Database Foundation is in progress separately (M2.1 configuration, this PR).
 - **M-OSS licensing (PR-A):** adopted the Apache License, Version 2.0 — added the
   canonical license text as root `LICENSE` (© 2026 Debashis Behera and Soubhagya
   Behera; each contributor retains copyright in their own contributions) and

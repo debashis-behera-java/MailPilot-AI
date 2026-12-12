@@ -23,6 +23,7 @@
 | Variable | Used by | Notes |
 |---|---|---|
 | `DATABASE_URL` | API + processor | Pooled Postgres connection string |
+| `DIRECT_URL` | Prisma Migrate only (CI / deliberate deploy step) — **never** API/processor runtime | Direct (unpooled) Postgres connection string (`directUrl`, ADR-013); optional for runtime startup |
 | `JWT_SECRET` | API | Strong random; rotation procedure in SECURITY.md |
 | `TOKEN_ENCRYPTION_KEY` | API + processor | AES-GCM key for OAuth tokens; versioned |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | API (OAuth) | From Google Cloud Console, per environment |

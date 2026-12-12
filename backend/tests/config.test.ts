@@ -109,4 +109,39 @@ describe("loadConfig", () => {
       loadConfig({ DIRECT_URL: "mysql://u:p@localhost:3306/db" }),
     ).toThrow(/DIRECT_URL/);
   });
+
+  it("accepts the documented .env.example URL shape (query parameters included)", () => {
+    const example =
+      "postgresql://mailpilot_user:replace-me@localhost:5432/mailpilot_ai_dev?schema=public";
+    const config = loadConfig({ DATABASE_URL: example, DIRECT_URL: example });
+    expect(config.databaseUrl).toBe(example);
+    expect(config.directUrl).toBe(example);
+  });
+
+  it("rejects empty DATABASE_URL / DIRECT_URL values (set-but-empty is not unset)", () => {
+    expect(() => loadConfig({ DATABASE_URL: "" })).toThrow(/DATABASE_URL/);
+    expect(() => loadConfig({ DIRECT_URL: "" })).toThrow(/DIRECT_URL/);
+    expect(() => loadConfig({ DIRECT_URL: "   " })).toThrow(/DIRECT_URL/);
+  });
+
+  it("validates a present DIRECT_URL even in production (optional, never unvalidated)", () => {
+    expect(() =>
+      loadConfig({
+        NODE_ENV: "production",
+        DATABASE_URL: "postgresql://u:p@localhost:5432/db",
+        JWT_SECRET: "x".repeat(32),
+        ALLOWED_ORIGINS: "https://app.example.com",
+        DIRECT_URL: "mysql://u:p@localhost:3306/db",
+      }),
+    ).toThrow(/DIRECT_URL/);
+  });
+
+  it("trims surrounding whitespace so the validated URL is the URL Prisma receives", () => {
+    const config = loadConfig({
+      DATABASE_URL: "  postgresql://u:p@localhost:5432/db  ",
+      DIRECT_URL: "\tpostgresql://u:p@localhost:5432/db\n",
+    });
+    expect(config.databaseUrl).toBe("postgresql://u:p@localhost:5432/db");
+    expect(config.directUrl).toBe("postgresql://u:p@localhost:5432/db");
+  });
 });
