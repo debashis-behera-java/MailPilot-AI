@@ -9,13 +9,37 @@ import { z } from "zod";
  * docs/SECURITY.md §6.
  */
 
+/**
+ * PostgreSQL connection URL (M2.1): must parse as a postgres URL. The value
+ * itself (host/credentials) is never logged — issues carry only field paths
+ * and this generic message.
+ */
+const postgresUrl = z
+  .string()
+  .refine(
+    (value) => {
+      try {
+        const url = new URL(value);
+        return url.protocol === "postgres:" || url.protocol === "postgresql:";
+      } catch {
+        return false;
+      }
+    },
+    { message: "Must be a valid postgresql:// connection URL" },
+  );
+
 const envSchema = z
   .object({
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
     PORT: z.coerce.number().int().min(1).max(65535).default(4000),
-    DATABASE_URL: z.string().min(1).optional(),
+    DATABASE_URL: postgresUrl.optional(),
+    // M2.1: migration-only direct connection (Prisma `directUrl`). The
+    // runtime never reads it — Prisma CLI migration commands do — so it is
+    // optional in every environment and must never become a runtime
+    // startup dependency (see ADR-013).
+    DIRECT_URL: postgresUrl.optional(),
     JWT_SECRET: z.string().optional(),
     TOKEN_ENCRYPTION_KEY: z.string().optional(),
     GOOGLE_CLIENT_ID: z.string().optional(),
@@ -59,6 +83,7 @@ export interface AppConfig {
   nodeEnv: "development" | "test" | "production";
   port: number;
   databaseUrl?: string;
+  directUrl?: string;
   jwtSecret?: string;
   tokenEncryptionKey?: string;
   googleClientId?: string;
@@ -88,6 +113,7 @@ export function loadConfig(
     nodeEnv: e.NODE_ENV,
     port: e.PORT,
     databaseUrl: e.DATABASE_URL,
+    directUrl: e.DIRECT_URL,
     jwtSecret: e.JWT_SECRET,
     tokenEncryptionKey: e.TOKEN_ENCRYPTION_KEY,
     googleClientId: e.GOOGLE_CLIENT_ID,

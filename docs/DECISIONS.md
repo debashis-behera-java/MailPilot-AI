@@ -118,6 +118,20 @@ Initial decisions (M0) record the confirmed baseline from the project brief.
 - **Consequences:** (+) A permissive, widely recognized, established open-source license is in force from the first public contributions, with contributor ownership preserved and no paperwork friction (no CLA/DCO). (−) Permissive terms allow downstream use/modification, including proprietary derivatives, provided license terms are honoured; changing the license later would require consent of the relevant copyright holders. NOTICE deferral means attribution notices for future distributions must be revisited when distribution happens.
 - **Revisit trigger:** First public release/distribution, bundling third-party components with their own notice requirements, or a maintainer proposal to change licensing (which would require a superseding ADR and contributor consent).
 
+## ADR-013 — PostgreSQL URLs: pooled runtime + direct migration connection (M2.1)
+
+- **Status:** Accepted (M2.1)
+- **Context:** M2 begins database-first (schema in M2.2, migrations in M2.3; authentication is a later M2 slice). Serverless (Vercel) runtimes must use pooled connections, while Prisma migrations need a direct (unpooled) connection — conflating them in one variable either breaks pooling or breaks migrations. The existing M1 config already required `DATABASE_URL` only in production and kept health dependency-free.
+- **Decision:**
+  - `DATABASE_URL` = **runtime** connection (pooled/pgBouncer-style endpoint in production; local direct URL in development). The Prisma client (`backend/src/lib/prisma.ts`, module-scope singleton) uses only this. It stays optional in development/test and required in production.
+  - `DIRECT_URL` = **migration-only** direct connection, wired as Prisma datasource `directUrl`. The running API never reads it; it is therefore **optional in every environment for runtime startup** and is set only in shells/CI jobs that execute Prisma CLI migration commands. When present, both URLs are format-validated (`postgres:`/`postgresql:` protocol) by `backend/src/lib/config.ts` without ever logging values.
+  - Local development may point both variables at the same local PostgreSQL URL (`.env.example` does this). No provider-specific parameters are introduced now; production pooling/URL parameters are verified at deployment (M12).
+  - Migrations run via Prisma CLI / deployment step (`migrate deploy`) — never automatically inside request handlers. Prisma stays on **v6**, generator (`prisma-client-js`) unchanged.
+  - Lifecycle unchanged: one module-scope client per process, no per-request clients, no per-invocation disconnects in serverless; graceful disconnect remains only in the local long-running entry (`index.ts` signals → `lib/shutdown.ts`). `/health` remains dependency-free liveness.
+- **Alternatives considered:** Single URL for everything (simpler locally, but forces a choice between pooled-runtime correctness and migration reliability in production); requiring `DIRECT_URL` at app startup in production (rejected: makes runtime depend on a migration-only secret for no benefit); connection-per-request (rejected: exhausts serverless connections).
+- **Consequences:** (+) Migrations and runtime can evolve independently; existing dev/test behavior (health without PostgreSQL, unit tests without a live DB) is preserved; `prisma generate`/install works without `DIRECT_URL`, while `prisma validate`/`migrate` commands require it to be present in the executing environment (documented in `backend/.env.example`). (−) Two variables to set in production scopes that run migrations — mitigated by keeping `DIRECT_URL` out of the runtime app's required set and documenting scopes. Database creation itself remains an owner-held step before M2.2/M2.3.
+- **Revisit trigger:** Production provider selection (M12) defines pooled endpoints/parameters; or Prisma major upgrade changes `directUrl` semantics.
+
 ## Open / Proposed Decisions (resolve in named milestones, then append ADRs)
 
 | # | Question | Target milestone |
