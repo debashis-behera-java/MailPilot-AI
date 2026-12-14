@@ -10,11 +10,16 @@ import { z } from "zod";
  */
 
 /**
- * PostgreSQL connection URL (M2.1): must parse as a postgres URL. Surrounding
- * whitespace (common when pasting values from a secret manager) is trimmed so
- * the validated value is exactly the value handed to Prisma. The value itself
- * (host/credentials) is never logged — issues carry only field paths and this
- * generic message.
+ * PostgreSQL connection URL (M2.1): must parse as a postgres URL with a host
+ * (or a libpq-style `?host=` socket parameter) and a non-empty database path.
+ * Surrounding whitespace (common when pasting values from a secret manager)
+ * is trimmed in the validated AppConfig value; the runtime Prisma client
+ * applies the same trim at its own boundary (lib/prisma.ts
+ * createPrismaClient) because Prisma otherwise reads the raw environment
+ * variable via the schema. DIRECT_URL is consumed only by the Prisma CLI,
+ * which reads the raw environment — set it without surrounding whitespace in
+ * migration shells/CI. The value itself (host/credentials) is never logged —
+ * issues carry only field paths and this generic message.
  */
 const postgresUrl = z
   .string()
@@ -23,12 +28,22 @@ const postgresUrl = z
     (value) => {
       try {
         const url = new URL(value);
-        return url.protocol === "postgres:" || url.protocol === "postgresql:";
+        if (url.protocol !== "postgres:" && url.protocol !== "postgresql:") {
+          return false;
+        }
+        const hasHost =
+          url.hostname.length > 0 ||
+          (url.searchParams.get("host")?.length ?? 0) > 0;
+        const hasDatabase = url.pathname.length > 1;
+        return hasHost && hasDatabase;
       } catch {
         return false;
       }
     },
-    { message: "Must be a valid postgresql:// connection URL" },
+    {
+      message:
+        "Must be a valid postgresql:// connection URL (including host and database)",
+    },
   );
 
 const envSchema = z

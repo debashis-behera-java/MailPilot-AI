@@ -13,7 +13,7 @@
 |---|---|---|
 | M0 | Documentation and project foundation | ✅ Complete |
 | M1 | Repository and application setup | ✅ Complete (backend PR #2 + frontend PR #3 merged; integration consolidation PR #4 merged `bdf22ae`) |
-| M2 | Authentication | ⬜ Pending |
+| M2 | Authentication | 🔄 In progress — Database Foundation: M2.1 PostgreSQL/Prisma configuration (this PR); M2.2 schema, M2.3 migrations, and authentication are later slices and have not started |
 | M3 | Gmail OAuth integration | ⬜ Pending |
 | M4 | Recruiter management and CSV import | ⬜ Pending |
 | M5 | Resume management | ⬜ Pending |

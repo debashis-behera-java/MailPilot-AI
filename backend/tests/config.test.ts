@@ -136,12 +136,65 @@ describe("loadConfig", () => {
     ).toThrow(/DIRECT_URL/);
   });
 
-  it("trims surrounding whitespace so the validated URL is the URL Prisma receives", () => {
+  it("trims surrounding whitespace from DATABASE_URL / DIRECT_URL in the validated AppConfig value", () => {
     const config = loadConfig({
       DATABASE_URL: "  postgresql://u:p@localhost:5432/db  ",
       DIRECT_URL: "\tpostgresql://u:p@localhost:5432/db\n",
     });
     expect(config.databaseUrl).toBe("postgresql://u:p@localhost:5432/db");
     expect(config.directUrl).toBe("postgresql://u:p@localhost:5432/db");
+  });
+
+  // ── M2.1 review correction (F3): host + database must be present ──────
+
+  it("rejects PostgreSQL URLs with a missing host", () => {
+    expect(() => loadConfig({ DATABASE_URL: "postgresql://" })).toThrow(
+      /DATABASE_URL/,
+    );
+    expect(() =>
+      loadConfig({ DATABASE_URL: "postgresql:///mailpilot_dev" }),
+    ).toThrow(/DATABASE_URL/);
+    expect(() =>
+      loadConfig({ DATABASE_URL: "postgresql:placeholder" }),
+    ).toThrow(/DATABASE_URL/);
+    expect(() =>
+      loadConfig({ DIRECT_URL: "postgresql:///mailpilot_dev" }),
+    ).toThrow(/DIRECT_URL/);
+  });
+
+  it("rejects PostgreSQL URLs with a missing database path", () => {
+    expect(() =>
+      loadConfig({ DATABASE_URL: "postgresql://u:p@localhost:5432" }),
+    ).toThrow(/DATABASE_URL/);
+    expect(() =>
+      loadConfig({ DATABASE_URL: "postgresql://u:p@localhost:5432/" }),
+    ).toThrow(/DATABASE_URL/);
+    expect(() =>
+      loadConfig({
+        NODE_ENV: "production",
+        DATABASE_URL: "postgresql://u:p@localhost:5432",
+        JWT_SECRET: "x".repeat(32),
+        ALLOWED_ORIGINS: "https://app.example.com",
+      }),
+    ).toThrow(/DATABASE_URL/);
+  });
+
+  it("accepts legitimate PostgreSQL URL shapes (no credentials, socket host param, query params)", () => {
+    expect(
+      loadConfig({ DATABASE_URL: "postgresql://localhost:5432/mailpilot_dev" })
+        .databaseUrl,
+    ).toBe("postgresql://localhost:5432/mailpilot_dev");
+    expect(
+      loadConfig({
+        DATABASE_URL:
+          "postgresql:///mailpilot_dev?host=/var/run/postgresql",
+      }).databaseUrl,
+    ).toBe("postgresql:///mailpilot_dev?host=/var/run/postgresql");
+    expect(
+      loadConfig({
+        DATABASE_URL:
+          "postgresql://u:p@[::1]:5432/mailpilot_dev?schema=public",
+      }).databaseUrl,
+    ).toContain("[::1]:5432/mailpilot_dev");
   });
 });

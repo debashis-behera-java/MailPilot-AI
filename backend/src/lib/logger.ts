@@ -27,6 +27,7 @@ const SECRET_KEY_FRAGMENTS = [
   "authorization",
   "apikey",
   "databaseurl",
+  "directurl",
   "jwt",
   "cookie",
   "credential",
@@ -39,7 +40,8 @@ const BLOCKED_META_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 /**
  * Normalizes a key before matching (lowercase, punctuation removed) so that
- * `databaseUrl`, `DATABASE_URL`, `x-api-key` and `apiKey` are all recognized.
+ * `databaseUrl`, `DATABASE_URL`, `directUrl`, `DIRECT_URL`, `x-api-key` and
+ * `apiKey` are all recognized.
  */
 function isSecretKey(key: string): boolean {
   const normalized = key.toLowerCase().replace(/[^a-z0-9]/g, "");
