@@ -11,11 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **M2.1 PostgreSQL/Prisma configuration:** pooled-runtime `DATABASE_URL` vs
-  migration-only `DIRECT_URL` separation (Prisma `directUrl`, ADR-013), validated
-  optional `DIRECT_URL` env handling (runtime startup never depends on it),
-  updated `.env.example`. No models or migrations yet (M2.2/M2.3); existing
-  singleton client lifecycle and dependency-free health endpoint unchanged.
+- **M2.1 PostgreSQL/Prisma configuration (merged into `develop` at `084449e`):**
+  pooled-runtime `DATABASE_URL` vs migration-only `DIRECT_URL` separation
+  (Prisma `directUrl`, ADR-013), validated optional `DIRECT_URL` env handling
+  (runtime startup never depends on it), updated `.env.example`. No models or
+  migrations yet (M2.2/M2.3); existing singleton client lifecycle and
+  dependency-free health endpoint unchanged.
+- **M-OSS planning & maintainer-responsibility consolidation (PR-C, integrated
+  into `develop` in this merge):** added the unnumbered M-OSS record to
+  `docs/PLANNING.md` and `docs/ROADMAP.md` (PR-A licensing, PR-B maintainer-led
+  workflow, PR-C consolidation, with measurable completion criteria), corrected
+  `docs/STATUS.md` to the merged PR #5/PR #6/PR #7 reality, and added an
+  issue-first/prior-approval cross-reference in `docs/COLLABORATION.md` §6.
+  Documentation only: Apache-2.0 and the deferred formal Code of Conduct /
+  root security-reporting policy are unchanged (neither is added).
 - **M-OSS maintainer-led contribution workflow (PR-B, PR #6 — merged `b1951d6`):**
   rewritten external-contributor guidance in `CONTRIBUTING.md` for this
   maintainer-led project (Debashis and Soubhagya are the primary maintainers):
@@ -27,8 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CLA/DCO is required. A formal Code of Conduct and a formal external
   security-reporting policy are **deferred** until appropriate reporting
   channels are established and verified — neither is added by this PR.
-  M-OSS is not complete (PR-C in progress separately, PR #8 open/unmerged);
-  M2 Database Foundation is in progress separately (M2.1 configuration, this PR).
+  M-OSS was not complete on PR-B alone (see the PR-C entry above, integrated
+  into `develop` in this merge); M2.1 is merged into `develop` at `084449e`.
 - **M-OSS licensing (PR-A):** adopted the Apache License, Version 2.0 — added the
   canonical license text as root `LICENSE` (© 2026 Debashis Behera and Soubhagya
   Behera; each contributor retains copyright in their own contributions) and
