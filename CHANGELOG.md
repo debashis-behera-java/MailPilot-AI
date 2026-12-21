@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **M2.2 Prisma schema definition (branch `feature/m2.2-prisma-schema`, PR targeting
+  `develop` — awaiting review, not merged):** first application models in `backend/prisma/schema.prisma` — `users`
+  (DATABASE_DESIGN.md §3) and `auth_sessions` (hash-only, revocable refresh sessions),
+  with ADR-014 resolving OD-2 (short-lived Bearer access JWT + opaque rotated refresh
+  token in an HttpOnly cookie) and ADR-015 resolving OD-3 (native PostgreSQL enums for
+  controlled vocabularies, `text` for extensible fields, Prisma `@updatedAt`, ownership
+  enforced in application queries/transactions). Schema definition and validation only —
+  **no migrations have been created or applied** (migrations are M2.3); no authentication
+  endpoints, middleware, or frontend auth are included.
 - **M2.1 PostgreSQL/Prisma configuration (merged into `develop` at `084449e`):**
   pooled-runtime `DATABASE_URL` vs migration-only `DIRECT_URL` separation
   (Prisma `directUrl`, ADR-013), validated optional `DIRECT_URL` env handling

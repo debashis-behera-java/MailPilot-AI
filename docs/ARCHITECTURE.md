@@ -39,7 +39,7 @@ Key properties:
 - **Stack:** React + Vite + TypeScript + Tailwind CSS.
 - **Type:** Single-page application served as static assets (target hosting: Vercel; no deployment exists yet — deployment is M12). All data via the JSON API; the frontend never holds Gmail tokens.
 - **Structure:** M1 foundation implemented in `frontend/` — route-based shell (`layout → Home / Not Found`), a small API client module (`src/lib/apiClient.ts`, runtime-validated envelopes, whole-request timeout + caller cancellation), and shared layout components. Feature pages (auth, dashboard, recruiters, resumes, templates, campaigns, campaign detail/analytics, settings/Gmail connection) arrive per milestone (M2+); form-validation utilities come with the first forms.
-- **Auth handling:** JWT stored per SECURITY.md guidance; attaches `Authorization: Bearer …`; on 401, clears session and redirects to login. Route guards are UX only — authorization is enforced server-side.
+- **Auth handling:** short-lived access JWT attached as `Authorization: Bearer …`, refresh via opaque token in an HttpOnly cookie per ADR-014/SECURITY.md §1 (the refresh token is never JS-accessible); on 401, clears session and redirects to login. Route guards are UX only — authorization is enforced server-side.
 - **Responsibilities:** rendering, client validation, instant feedback, file-picker/upload UX, charts/counts from API responses. The frontend never decides sendability (suppression, quotas, token validity are server truths).
 
 ## 3. Backend Architecture
@@ -56,7 +56,7 @@ Key properties:
 ## 4. Database Architecture
 
 - **PostgreSQL + Prisma ORM.** Relational model fits the domain (users → templates/resumes/campaigns → recipients → queue → logs) and provides transactions, unique constraints, and row locking needed for a correct queue.
-- Tables (planned): `users`, `oauth_accounts`, `recruiters`, `resumes`, `email_templates`, `campaigns`, `campaign_recipients`, `email_queue`, `email_logs`, `suppression_list`. Full design: [DATABASE_DESIGN.md](DATABASE_DESIGN.md). **M1 status:** Prisma tooling exists (`backend/prisma/schema.prisma` — generator + PostgreSQL datasource, shared client module) with **no models and no migrations**; the application schema lands in M2.
+- Tables (planned): `users`, `auth_sessions`, `oauth_accounts`, `recruiters`, `resumes`, `email_templates`, `campaigns`, `campaign_recipients`, `email_queue`, `email_logs`, `suppression_list`. Full design: [DATABASE_DESIGN.md](DATABASE_DESIGN.md). **M2.2 status:** `backend/prisma/schema.prisma` defines `users` + `auth_sessions` only (generator + PostgreSQL datasource, shared client module) — **no migrations yet** (M2.3); the remaining tables land in their milestones.
 - **Connection management in serverless:** use a pooling strategy appropriate to the managed provider (e.g. provider-side pooler / PgBouncer-style endpoint) and a single shared Prisma client per function instance. Exact provider and pool settings are deployment decisions to verify in M12 (see DEPLOYMENT.md open questions). **M2.1 (ADR-013):** runtime uses pooled `DATABASE_URL` via the module-scope singleton; Prisma migrations use the separate unpooled `DIRECT_URL` (`directUrl`) — the running API never reads `DIRECT_URL`, and no migration runs inside request handlers.
 - **Migrations:** Prisma Migrate, applied deliberately (never auto-applied silently in production functions at request time).
 

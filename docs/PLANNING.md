@@ -44,11 +44,13 @@ For every milestone: objectives, tasks, dependencies, deliverables, acceptance c
 - **Explicitly deferred (not required for M-OSS completion, and not added by M-OSS):** a formal Code of Conduct (to be introduced later, once an established external contributor community and an appropriate reporting process exist) and a formal root security-reporting policy (to be introduced later, once the maintainers choose to publish one under verified Private Vulnerability Reporting). M-OSS publishes no personal email address and invents no project contact channel. Apache-2.0 remains unchanged.
 - **Testing requirements:** Documentation verification only: internal-link/anchor checks, milestone-ordering consistency across `PLANNING.md`/`ROADMAP.md`/`STATUS.md`, merged-SHA accuracy, `git diff --check`, and confirmation that `LICENSE`/ADR-012, application code, dependencies, CI, and schema are unchanged. Record results in the PR-C report and `STATUS.md`.
 
-## M2 — Authentication 🔄 In progress (M2.1 merged at `084449e`; schema/migrations/authentication pending)
+## M2 — Authentication 🔄 In progress (M2.1 merged at `084449e`; M2.2 schema defined — no migrations yet; authentication pending)
+
+> **Sub-slices:** M2.1 PostgreSQL/Prisma configuration (merged, ADR-013) → **M2.2 Prisma schema definition** (`users` + `auth_sessions` in `backend/prisma/schema.prisma` from DATABASE_DESIGN.md; OD-2 resolved by ADR-014, OD-3 by ADR-015; schema validation only — **no migration applied**) → M2.3 migrations (separate authorized slice) → authentication endpoints/UI (later M2 slice).
 
 - **Objectives:** Secure account system + initial Prisma schema/migrations for core tables.
 - **Tasks:**
-  - Prisma schema from DATABASE_DESIGN.md (+ migrations in dev); `users` first, other tables per need (decisions OD-3 recorded).
+  - Prisma schema from DATABASE_DESIGN.md (+ migrations in dev); `users` first, other tables per need (decisions OD-3 recorded). M2.2 = schema definition only (`users`, `auth_sessions`); M2.3 = migrations.
   - Register/login/logout/me endpoints; password hashing (bcrypt/argon2 — record choice); JWT issuance/verification; JWT delivery + refresh strategy (OD-2 ADR); rate limiting on auth.
   - Frontend auth pages (register/login), session handling, protected-route shell, dashboard placeholder.
 - **Dependencies:** M1.
