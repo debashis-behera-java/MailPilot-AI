@@ -6,9 +6,9 @@ Security is a design requirement, not a later patch. This document states the co
 
 - **Passwords:** hashed with bcrypt or argon2 (cost/work factor per current guidance at M2 implementation; record choice in DECISIONS.md). Plaintext passwords are never stored, logged, or returned. Hashes are never selected into API responses (`password_hash` excluded by default in serialization).
 - **JWT:** short-lived access tokens signed with a strong secret from env (`JWT_SECRET`, rotated per ops procedure). Claims: `sub` (user id), `iat`, `exp` only — no PII/secrets in the payload. Verification on every protected route; expired/invalid → `401 UNAUTHORIZED`.
-- **Token storage (browser):** minimize XSS exposure — prefer `httpOnly` cookies with `Secure`/`SameSite` attributes if the M2 design adopts cookies; if bearer tokens in JS-accessible storage are used instead, the XSS risk must be recorded as an accepted trade-off in DECISIONS.md with compensating CSP/escaping controls. (Decision point: M2.)
+- **Token storage (browser):** decided in M2.2 (ADR-014/OD-2) — the access JWT is short-lived and presented as a Bearer header; the refresh token is **opaque** and delivered **only** in an `HttpOnly` cookie (`Secure` in production, `SameSite=Lax`, scoped path), never in JS-accessible storage, response bodies, URLs, or logs. Refresh/logout endpoints additionally enforce same-origin `Origin` checking (cookie presence alone is never sufficient) on top of the CORS allowlist.
 - **Login protections:** generic `INVALID_CREDENTIALS` (no account enumeration), per-IP + per-account rate limiting, no timing-distinguishable responses where feasible.
-- **Logout/expiry:** client token discarded; short access-token lifetime bounds the window. Refresh-token strategy (if any) decided in M2 — long-lived refresh credentials must be revocable server-side.
+- **Logout/expiry:** logout revokes the presented refresh session server-side (`auth_sessions.revoked_at`); short access-token lifetime bounds the window for issued access tokens. **Refresh tokens:** rotated on every use, stored **hash-only** (`auth_sessions.refresh_token_hash`), revocable per session, and reuse of a revoked token revokes all of the user's sessions (ADR-014). Never store a usable refresh token in plaintext.
 
 ## 2. OAuth Token Protection (Gmail)
 
